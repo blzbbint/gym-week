@@ -1,7 +1,7 @@
 // The plan itself. Edit this file to change days, sets or text.
 const BACK = 'https://www.youtube.com/watch?v=jmAKeW0Wssc&t=', GLUTE = 'https://www.youtube.com/shorts/i58lU4-nntk', THRUST = 'https://www.youtube.com/shorts/e7_zkMK53AU';
 // name, ko = Korean gym name, sets (from week 3), reps, unit, rest, steps, feel, avoid, video, note, down = the rep starts by lowering
-const MOVES = {
+export const MOVES = {
   thrust: { name: 'Hip thrust machine', ko: '힙 쓰러스트 머신', sets: 3, reps: '10–12', unit: 'reps', rest: '2 min', steps: ['Sit with your back on the pad. Buckle the belt across your hips, like on a plane.', 'Step your feet out, about hip width. At the top your shins should be close to upright.', 'If there is a safety lever, release it.', 'Press up until your hips are level with your knees. Squeeze for 1 second, then lower all the way.'], feel: 'Glutes. If it is mostly thighs, move your feet a little further away.', avoid: 'Arching your back or letting your knees fall in.', video: THRUST },
   abd: { name: 'Seated hip abduction', ko: '아웃타이 머신', sets: 3, reps: '12–15', unit: 'reps', rest: '60–90 s', steps: ['Sit right back, with the pads on the outside of your knees.', 'Set the lever so your legs start close together.', 'Push your knees apart as far as is comfortable. Pause for 1 second.', 'Return slowly. Don’t let the weights slam.'], feel: 'The upper, outer side of your glutes.', avoid: 'Bouncing with a weight that is too heavy.', video: GLUTE },
   scurl: { name: 'Seated leg curl', ko: '시티드 레그 컬', sets: 3, reps: '10–12', unit: 'reps', rest: '60–90 s', steps: ['Line your knees up with the round joint of the machine.', 'Put the roller just above your heels and lock the thigh pad down.', 'Pull your heels down and under the seat.', 'Let them rise slowly until your legs are almost straight.'], feel: 'The back of your thighs.', avoid: 'Lifting your hips off the seat.', video: GLUTE },
@@ -19,7 +19,7 @@ const MOVES = {
   crunch: { name: 'Crunch, legs on a bench', ko: '크런치', sets: 2, reps: '10–15', unit: 'reps', rest: '60 s', steps: ['Lie down with your calves on a bench.', 'Fingertips by your ears.', 'Breathe out and curl only your shoulders off the floor.', 'Lower slowly.'], feel: 'The front of your stomach.', avoid: 'Pulling your head forward with your hands.' },
   hipr: { name: 'Bent-knee hip raise', ko: '리버스 크런치', sets: 2, reps: '8–12', unit: 'reps', rest: '60 s', steps: ['Lie on a mat, arms by your sides, knees bent.', 'Bring your knees towards your chest, then curl your hips off the floor.', 'Lower slowly, without letting your back arch.'], feel: 'Your lower stomach.', avoid: 'Swinging your legs for momentum.' }
 };
-const DAYS = [
+export const DAYS = [
   { title: 'Glutes', short: 'Glutes', time: '45 min', text: 'Start with the hip thrust, while you are fresh.', moves: ['thrust', 'abd', 'scurl', 'bridge'] },
   { title: 'Back', short: 'Back', time: '50 min', text: 'Pull-ups come first because they are the hardest.', moves: ['pull', 'lat', 'row', 'push', 'splank'] },
   { title: 'Waist and walk', short: 'Waist', time: '35 min', text: 'An easy day. Walk for 20 minutes on a slight incline, at a pace where you can still talk. Then do the core.', moves: ['splank', 'crunch', 'hipr'] },
