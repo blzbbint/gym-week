@@ -1,6 +1,6 @@
 # Gym week
 
-A 7-day beginner gym plan for back, glutes and waist. Every exercise is an interactive 3D scene: turn it, scrub it, and see the working muscle in red and the parts you touch in blue. Includes tap-to-tick sets and a weight log. In English and Mongolian.
+A 7-day beginner gym plan for back, glutes and waist. Every exercise is an interactive 3D scene: turn it, scrub it, and see the working muscle in red and the parts you touch in blue. Includes tap-to-tick sets and a weight log. In Mongolian (default) and English.
 
 Plain HTML, CSS and JavaScript modules. No build step.
 
@@ -17,7 +17,8 @@ Then open http://localhost:8000. It needs a local server, because browsers block
 | File | What it holds |
 |---|---|
 | `plan.js` | Days, exercises, sets, reps and text. Edit this to change the plan. |
-| `lang.js` | Mongolian text and all button text. Edit this to fix a translation. |
+| `lang.js` | Mongolian for the exercises and days, English for the page text, and all button text. |
+| `index.html` | Page layout and the Mongolian page text. |
 | `gym.js` | The 19 movements (pose at each moment), the machines, camera angles and labels. |
 | `athlete.js` | Loads the body, colours clothing and muscles, and solves poses from hand and foot targets. |
 | `stage.js` | Lighting and rendering. One WebGL renderer serves every card. |
@@ -29,13 +30,13 @@ Weights and ticked sets stay in the visitor's browser (`localStorage`). Nothing 
 
 ## Languages
 
-The EN / МН switch is at the top of the page. The choice is remembered in the browser. To send someone a link that opens in Mongolian, add `?lang=mn`:
+The site opens in Mongolian. The МН / EN switch is at the top of the page, and the choice is remembered in the browser. To send someone a link that opens in English, add `?lang=en`:
 
 ```
-https://blzbbint.github.io/gym-week/?lang=mn
+https://blzbbint.github.io/gym-week/?lang=en
 ```
 
-After changing text, run `node tools/check_lang.mjs`. It lists anything without a Mongolian version.
+After changing text, run `node tools/check_lang.mjs`. It lists anything missing in either language.
 
 ## Rebuild the body
 

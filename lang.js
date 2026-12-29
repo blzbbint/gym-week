@@ -1,4 +1,5 @@
-// Languages. English text lives in index.html and plan.js; Mongolian (Cyrillic) lives here.
+// Languages. Mongolian is the default. Page text: Mongolian in index.html, English in PAGE_EN below.
+// Exercises and days: English in plan.js, Mongolian in DAYS_MN and MOVES_MN below.
 // To fix a translation, edit the matching line below. tools/check_lang.mjs reports anything missing.
 export const UI = {
   en: {
@@ -21,23 +22,33 @@ export const UI = {
   }
 };
 
-// Fixed page text, matched to data-t="…" in index.html
-export const PAGE_MN = {
-  brand: '7 хоногийн заал',
-  h1: 'Заалны анхны долоо хоног.',
-  lead: 'Нуруу, өгзөг, бэлхүүс. Дөрвөн өдөр жинтэй дасгал, хоёр хөнгөн өдөр, нэг амралтын өдөр. Бүх дасгалыг 3D-ээр харуулна.',
-  start: '1-р өдрийг эхлэх', how: 'Жингээ хэрхэн сонгох вэ',
-  red: 'Улаан: ажиллаж буй булчин', blue: 'Цэнхэр: барих, тохируулах хэсэг', drag: 'Дасгалыг чирээд эргүүлнэ',
-  week: 'Долоо хоног.', weekLead: 'Өгзөг, нуруу тус бүр хоёр удаа орно. Завсарт нь сэргэх хугацаатай.',
-  basics: 'Тренажёрт хүрэхээс өмнө.',
-  pickH: 'Жингээ сонгох', pickP: 'Жингийн блок: тээглүүрийг нүхэнд нь бүрэн хийнэ. Дээд талын хөнгөн жингээс эхэлнэ. Дисктэй тренажёр: эхлээд дискгүй хийнэ. Сүүлийн 2–3 давталт хэцүү мөртлөө хөдөлгөөн тань зөв хэвээр байх ёстой. Бүх сетэд дээд тооны давталтаа амархан хийж байвал дараагийн удаа нэг шат нэмнэ. Савлаж эсвэл нуруугаа нумалж байвал жингээ багасгана.',
-  warmH: 'Бие халаалт', warmP: '5 минут алхана. Дараа нь эхний тренажёр дээр маш хөнгөн жингээр 15 давталттай нэг сет хийнэ.',
-  repsH: 'Давталт ба сет', repsP: 'Нэг бүтэн хөдөлгөөнийг нэг давталт гэнэ. 10 давталттай 3 сет гэдэг нь 10 удаа хийгээд амрахыг гурван удаа давтана гэсэн үг. Хүчлэхдээ 1 секунд, буцаахдаа 2 секунд орчим зарцуулна.',
-  waistH: 'Бэлхүүсний тухай', waistP: 'Гэдэсний дасгал булчинг чангаруулдаг ч бэлхүүсний өөхийг шатаана гэж найдаж болохгүй. <a href="https://doi.org/10.5114/HM.2022.110373">2022 оны тойм (13 судалгаа)</a> дасгал хийсэн хэсгийн өөх тусгайлан багасдаггүйг харуулсан. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10680576/">2023 оны нэг жижиг судалгаа (эрэгтэйчүүд)</a> эсрэг дүн гаргасан. Нуруу, өгзөг чангарч томроход бэлхүүс харьцангуй нарийн харагдана.',
-  threeH: 'Зөвхөн 3 өдөр амждаг уу?', threeP: '1, 2, 4-р өдрийг хийнэ. Боломжтой бол хооронд нь нэг өдөр амарна.',
-  stopH: 'Хэзээ зогсох вэ', stopP: 'Хурц өвдөлт, үе мөчний өвдөлт, бадайрах, толгой эргэх шинж мэдрэгдвэл зогсоно. Булчин хорсох, 1–3 хоног өвдөх нь хэвийн. Өвдөлтөөс болж хөдөлгөөн тань алдагдаж байвал дараагийн жинтэй өдрөө амарна. Жирэмсэн, гэмтэлтэй эсвэл өвчтэй бол эхлээд эмчтэй зөвлөлдөнө.',
-  foot1: 'Дасгалуудыг гурван видеоноос авсан: Calisthenics For Beginners-ийн <a href="https://www.youtube.com/shorts/i58lU4-nntk">өгзөг ба гуяны ар тал</a>, Sarahndorough-ийн <a href="https://www.youtube.com/shorts/e7_zkMK53AU">ташаа өргөх тренажёр</a>, MDJ FITNESS-ийн <a href="https://www.youtube.com/watch?v=jmAKeW0Wssc">нурууны дасгал</a>. Хөлөөр болон цээжээр түлхэх дасгал, гэдэсний дасгал, долоо хоногийн дараалал, ташаа өргөх сетийн тоо, эхний хоёр долоо хоногийн хөнгөн хувилбарыг энд нэмсэн.',
-  foot2: '3D биеийг <a href="https://github.com/makehumancommunity/makehuman">MakeHuman</a> (CC0)-аас авч, <a href="https://threejs.org">three.js</a>-ээр дүрсэлсэн. Тренажёрууд ерөнхий загвар тул танай заалных арай өөр харагдаж болно. Жин болон тэмдэглэсэн сет зөвхөн энэ хөтөч дээр хадгалагдана.'
+// Fixed page text in English, matched to data-t="…". The Mongolian is in index.html itself.
+export const PAGE_EN = {
+  brand: 'Gym week',
+  h1: 'Your first gym week.',
+  lead: 'Back, glutes and waist. Four lifting days, two easy days and one rest day, with every exercise in 3D.',
+  start: 'Start day 1',
+  how: 'How to pick a weight',
+  red: 'Red is the muscle doing the work',
+  blue: 'Blue is what you touch or adjust',
+  drag: 'Drag any exercise to turn it',
+  week: 'The week.',
+  weekLead: 'Glutes and back each come up twice, with a gap to recover.',
+  basics: 'Before you touch a machine.',
+  pickH: 'Pick the weight',
+  pickP: 'Weight stack: push the pin fully into a hole. Start near the top, which is light. Plates: start with none. The last 2–3 reps should feel hard with your form unchanged. If you hit the top rep number easily in every set, go up one step next time. If you swing or arch, go down.',
+  warmH: 'Warm up',
+  warmP: 'Walk for 5 minutes. Then do one very light set of 15 on the first machine.',
+  repsH: 'Reps and sets',
+  repsP: 'One full movement is a rep. Three sets of 10 means 10 reps, rest, three times. Lift for about 1 second and lower for 2.',
+  waistH: 'About the waist',
+  waistP: 'Core work strengthens your middle, but don’t count on it to burn waist fat. <a href="https://doi.org/10.5114/HM.2022.110373">A 2022 review of 13 studies</a> found no fat loss specific to the trained area. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10680576/">One small 2023 trial in men</a> disagrees. A fuller back and glutes also make the waist look smaller by comparison.',
+  threeH: 'Only 3 days?',
+  threeP: 'Do days 1, 2 and 4, with a day off between them when you can.',
+  stopH: 'When to stop',
+  stopP: 'Stop if you feel sharp or joint pain, numbness or dizziness. Muscle burn, and soreness for 1–3 days, are normal. If soreness changes your form, take the next lifting day off. If you are pregnant, injured or have a health condition, check with a doctor first.',
+  foot1: 'Exercises come from three videos: <a href="https://www.youtube.com/shorts/i58lU4-nntk">glutes and hamstrings</a> by Calisthenics For Beginners, <a href="https://www.youtube.com/shorts/e7_zkMK53AU">hip thrust machine</a> by Sarahndorough and <a href="https://www.youtube.com/watch?v=jmAKeW0Wssc">back workout</a> by MDJ FITNESS. The leg press, chest press, core exercises, weekly order, hip thrust sets and lighter first two weeks were added here.',
+  foot2: '3D body from <a href="https://github.com/makehumancommunity/makehuman">MakeHuman</a> (CC0), drawn with <a href="https://threejs.org">three.js</a>. Machines are generic, so yours may look a little different. Weights and ticked sets are saved only in this browser.'
 };
 
 export const DAYS_MN = [

@@ -1,6 +1,6 @@
 import { MOVES, DAYS } from './plan.js';
 import { GYM } from './gym.js';
-import { UI, PAGE_MN, DAYS_MN, MOVES_MN, TAGS_MN } from './lang.js';
+import { UI, PAGE_EN, DAYS_MN, MOVES_MN, TAGS_MN } from './lang.js';
 import { createStage } from './stage.js';
 
 const $ = id => document.getElementById(id);
@@ -16,8 +16,8 @@ const lying = ['thrust', 'bridge', 'splank', 'crunch', 'hipr', 'lcurl'];
 let day = 0, full = get('gym-full') === '1', done = [];
 try { const d = JSON.parse(get('gym-done')); if (d.date === today) done = d.sets } catch { }
 
-// ---- language: ?lang=mn in the link, then the last choice, then the browser's language ----
-let lang = [new URLSearchParams(location.search).get('lang'), get('gym-lang'), (navigator.language || '').slice(0, 2)].find(l => UI[l]) || 'en';
+// ---- language: ?lang=en in the link, then the last choice, otherwise Mongolian ----
+let lang = [new URLSearchParams(location.search).get('lang'), get('gym-lang')].find(l => UI[l]) || 'mn';
 const ui = () => UI[lang], move = id => lang === 'mn' ? { ...MOVES[id], ...MOVES_MN[id] } : MOVES[id], dayOf = i => lang === 'mn' ? { ...DAYS[i], ...DAYS_MN[i] } : DAYS[i];
 const tag = s => lang === 'mn' ? TAGS_MN[s] || s : s;
 const page = [...document.querySelectorAll('[data-t]')].map(el => [el, el.innerHTML]);
@@ -108,7 +108,7 @@ const draw = () => {
 
 const speak = () => { // everything outside the day section
   const T = ui(); document.documentElement.lang = lang; document.title = T.title; $('bar').setAttribute('aria-label', T.aria.days);
-  for (const [el, en] of page) el.innerHTML = lang === 'mn' ? PAGE_MN[el.dataset.t] : en;
+  for (const [el, mn] of page) el.innerHTML = lang === 'mn' ? mn : PAGE_EN[el.dataset.t];
   for (const b of $('lang').children) b.setAttribute('aria-pressed', b.dataset.lang === lang);
   $('week').innerHTML = DAYS.map((_, i) => { const d = dayOf(i); return `<a href="#day-${i + 1}"><p><span>${T.day(i + 1)}${d.time ? ' · ' + d.time : ''}</span><strong>${d.title}</strong>${d.moves.length ? '' : `<span>${T.restTile}</span>`}</p>${d.moves.length ? `<img src="assets/stills/${d.cover || d.moves[0]}.webp" alt="" loading="lazy">` : ''}</a>` }).join('');
 };
