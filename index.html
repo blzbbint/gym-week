@@ -3,35 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Нуруу, өгзөг, бэлхүүсний 7 хоног</title>
-<meta name="claude:search" content="A 7-day beginner gym plan for back, glutes and waist with an interactive 3D athlete. Each exercise plays on a realistic machine that turns when dragged, with working muscles in red, contact pads in blue, setup steps, sets and reps, tap-to-tick sets and a weight log. Opens in Mongolian and switches to English. Also a 3D exercise library, gym split or workout tracker.">
-<meta name="description" content="Нуруу, өгзөг, бэлхүүсний 7 хоногийн хөтөлбөр. Анхлан суралцагчдад зориулж, дасгал бүрийг 3D-ээр харуулна.">
+<title>7 хоногийн заал. Анхлан суралцагчийн үнэгүй хөтөлбөр</title>
+<meta name="claude:search" content="A free gym plan maker for beginners, women and men. Choose a goal such as losing weight or building muscle, focus muscles, days a week and body weight, and it builds a weekly split with sets, reps, rest timer and a suggested starting weight for each exercise. Includes a library of 58 machine, cable, dumbbell and cardio exercises on an interactive 3D body, filtered by muscle or equipment. Mongolian and English. Also a workout tracker, training program or exercise guide.">
+<meta name="description" content="Заалд анх орж буй хүнд зориулсан үнэгүй хөтөлбөр. Зорилго, өдөр, биеийн жингээ сонгоход дасгал, сет, эхлэх жинг гаргаж, бүгдийг 3D-ээр харуулна.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=38a5db29">
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","./athlete.js":"./athlete.js?v=38a5db29","./gym.js":"./gym.js?v=38a5db29","./lang.js":"./lang.js?v=38a5db29","./plan.js":"./plan.js?v=38a5db29","./stage.js":"./stage.js?v=38a5db29"}}</script>
+<link rel="stylesheet" href="styles.css?v=bd4140a7">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","./athlete.js":"./athlete.js?v=bd4140a7","./gym.js":"./gym.js?v=bd4140a7","./gym-cardio.js":"./gym-cardio.js?v=bd4140a7","./gym-lower.js":"./gym-lower.js?v=bd4140a7","./gym-upper.js":"./gym-upper.js?v=bd4140a7","./kit.js":"./kit.js?v=bd4140a7","./lang.js":"./lang.js?v=bd4140a7","./moves-mn.js":"./moves-mn.js?v=bd4140a7","./moves.js":"./moves.js?v=bd4140a7","./plan.js":"./plan.js?v=bd4140a7","./stage.js":"./stage.js?v=bd4140a7"}}</script>
 </head>
 <body>
-<nav class="bar" id="bar" aria-label="Days"><div class="wrap"><b data-t="brand">7 хоногийн заал</b><div class="lang" id="lang" role="group" aria-label="Language / Хэл"><button data-lang="mn" lang="mn" aria-label="Монгол">МН</button><button data-lang="en" lang="en" aria-label="English">EN</button></div><div class="days" id="days"></div></div></nav>
-<main>
-<section class="hero"><div class="wrap">
-<h1 data-t="h1">Заалны анхны долоо хоног.</h1>
-<p class="lead" data-t="lead">Нуруу, өгзөг, бэлхүүс. Дөрвөн өдөр жинтэй дасгал, хоёр хөнгөн өдөр, нэг амралтын өдөр. Бүх дасгалыг 3D-ээр харуулна.</p>
-<div class="cta"><a class="pill" href="#day-1" data-t="start">1-р өдрийг эхлэх</a><a href="#basics" data-t="how">Жингээ хэрхэн сонгох вэ</a></div>
-<div class="stage" id="hero"><img src="assets/stills/lat.webp" alt="Woman using a lat pulldown machine, with the working back muscles in red"><canvas aria-hidden="true"></canvas></div>
+<nav class="bar" id="bar" aria-label="Цэс"><div class="wrap"><a class="brand" href="#" data-t="brand">7 хоногийн заал</a><div class="lang" id="lang" role="group" aria-label="Language / Хэл"><button data-lang="mn" lang="mn" aria-label="Монгол">МН</button><button data-lang="en" lang="en" aria-label="English">EN</button></div><div class="tabs" id="tabs"><a href="#plan" data-tab="plan" data-t="navPlan">Хөтөлбөр</a><a href="#exercises" data-tab="lib" data-t="navLib">Дасгалууд</a><a href="#basics" data-tab="basics" data-t="navTips">Зөвлөгөө</a></div></div></nav>
+<main id="main">
+<section class="hero" data-in="home"><div class="wrap">
+<h1 data-t="h1">Заалд юу хийхээ мэдэж ор.</h1>
+<p class="lead" data-t="lead">Зорилго, биеийн жингээ оруулна. Дасгал, сет, эхлэх жинтэй долоо хоногийн хөтөлбөр гарна. Бүх дасгалыг 3D-ээр харуулна. Үнэгүй, бүртгэлгүй.</p>
+<div class="cta"><a class="pill" href="#setup" data-t="start">Хөтөлбөр гаргах</a><a href="#exercises" data-t="browse">Бүх дасгалыг үзэх</a></div>
+<div class="duo"><div class="stage" id="hero-f"><img src="assets/stills/f/lat.webp" alt="Woman on a lat pulldown machine, working back muscles in red"><canvas aria-hidden="true"></canvas></div><div class="stage" id="hero-m"><img src="assets/stills/m/chest.webp" alt="Man on a chest press machine, working chest muscles in red"><canvas aria-hidden="true"></canvas></div></div>
 <ul class="key"><li><i class="red"></i><span data-t="red">Улаан: ажиллаж буй булчин</span></li><li><i class="blue"></i><span data-t="blue">Цэнхэр: барих, тохируулах хэсэг</span></li><li data-t="drag">Дасгалыг чирээд эргүүлнэ</li></ul>
 </div></section>
-<section><div class="wrap"><h2 data-t="week">Долоо хоног.</h2><p class="lead" data-t="weekLead">Өгзөг, нуруу тус бүр хоёр удаа орно. Завсарт нь сэргэх хугацаатай.</p><div class="week" id="week"></div></div></section>
-<section id="day-1" class="day" style="padding-top:0"><div class="wrap" id="day"></div></section>
-<section id="basics" style="padding-top:0"><div class="wrap"><h2 data-t="basics">Тренажёрт хүрэхээс өмнө.</h2><div class="bento">
-<article class="w"><h3 data-t="pickH">Жингээ сонгох</h3><p data-t="pickP">Жингийн блок: тээглүүрийг нүхэнд нь бүрэн хийнэ. Дээд талын хөнгөн жингээс эхэлнэ. Дисктэй тренажёр: эхлээд дискгүй хийнэ. Сүүлийн 2–3 давталт хэцүү мөртлөө хөдөлгөөн тань зөв хэвээр байх ёстой. Бүх сетэд дээд тооны давталтаа амархан хийж байвал дараагийн удаа нэг шат нэмнэ. Савлаж эсвэл нуруугаа нумалж байвал жингээ багасгана.</p></article>
-<article><h3 data-t="warmH">Бие халаалт</h3><p data-t="warmP">5 минут алхана. Дараа нь эхний тренажёр дээр маш хөнгөн жингээр 15 давталттай нэг сет хийнэ.</p></article>
-<article><h3 data-t="repsH">Давталт ба сет</h3><p data-t="repsP">Нэг бүтэн хөдөлгөөнийг нэг давталт гэнэ. 10 давталттай 3 сет гэдэг нь 10 удаа хийгээд амрахыг гурван удаа давтана гэсэн үг. Хүчлэхдээ 1 секунд, буцаахдаа 2 секунд орчим зарцуулна.</p></article>
-<article class="w"><h3 data-t="waistH">Бэлхүүсний тухай</h3><p data-t="waistP">Гэдэсний дасгал булчинг чангаруулдаг ч бэлхүүсний өөхийг шатаана гэж найдаж болохгүй. <a href="https://doi.org/10.5114/HM.2022.110373">2022 оны тойм (13 судалгаа)</a> дасгал хийсэн хэсгийн өөх тусгайлан багасдаггүйг харуулсан. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10680576/">2023 оны нэг жижиг судалгаа (эрэгтэйчүүд)</a> эсрэг дүн гаргасан. Нуруу, өгзөг чангарч томроход бэлхүүс харьцангуй нарийн харагдана.</p></article>
-<article><h3 data-t="threeH">Зөвхөн 3 өдөр амждаг уу?</h3><p data-t="threeP">1, 2, 4-р өдрийг хийнэ. Боломжтой бол хооронд нь нэг өдөр амарна.</p></article>
-<article class="w"><h3 data-t="stopH">Хэзээ зогсох вэ</h3><p data-t="stopP">Хурц өвдөлт, үе мөчний өвдөлт, бадайрах, толгой эргэх шинж мэдрэгдвэл зогсоно. Булчин хорсох, 1–3 хоног өвдөх нь хэвийн. Өвдөлтөөс болж хөдөлгөөн тань алдагдаж байвал дараагийн жинтэй өдрөө амарна. Жирэмсэн, гэмтэлтэй эсвэл өвчтэй бол эхлээд эмчтэй зөвлөлдөнө.</p></article>
+<section class="setup" id="setup" data-in="home setup"><form class="wrap" id="form" novalidate></form></section>
+<section data-in="plan"><div class="wrap" id="week"></div></section>
+<section class="day" id="day-1" data-in="plan"><div class="wrap" id="day"></div></section>
+<section data-in="lib"><div class="wrap"><h2 data-t="libH">Бүх дасгал.</h2><p class="lead" data-t="libP">Дасгал дээр дарж хөдөлгөөн, тохиргоо, анхаарах зүйлийг үзнэ.</p><div id="lib"></div></div></section>
+<section data-in="move"><div class="wrap" id="one"></div></section>
+<section id="basics" data-in="home basics"><div class="wrap"><h2 data-t="basics">Эхлэхээс өмнө мэдэх зүйл.</h2><div class="bento">
+<article class="w"><h3 data-t="pickH">Жингээ сонгох</h3><p data-t="pickP">Жингийн блок: тээглүүрийг нүхэнд нь бүрэн хийнэ. Дээд тал нь хөнгөн. Дисктэй тренажёр: эхлээд дискгүй хийнэ. Сүүлийн 2–3 давталт хэцүү мөртлөө хөдөлгөөн тань зөв хэвээр байх ёстой. Бүх сетэд дээд тооны давталтаа амархан хийвэл «Амархан» дээр дарж, дараагийн удаа нэг шат нэмнэ. Савлаж эсвэл нуруугаа нумалж байвал багасгана.</p></article>
+<article><h3 data-t="repsH">Давталт, сет, амралт</h3><p data-t="repsP">Нэг бүтэн хөдөлгөөнийг нэг давталт гэнэ. 10 давталттай 3 сет гэдэг нь 10 удаа хийгээд амрахыг гурван удаа давтана гэсэн үг. Хүчлэхдээ 1 секунд, буцаахдаа 2 секунд орчим зарцуулна. Сетээ тэмдэглэмэгц амралтын цаг өөрөө эхэлнэ.</p></article>
+<article><h3 data-t="whyH">Хөтөлбөр яагаад ийм байдаг вэ</h3><p data-t="whyP">Том булчин бүрийг долоо хоногт дор хаяж хоёр удаа ажиллуулна. Үүнийг <a href="https://acsm.org/resistance-training-guideline/">Америкийн спортын анагаахын коллеж</a> зөвлөдөг. Ижил хариулт өгсөн эмэгтэй, эрэгтэй хүнд ижил дасгал гарна. Зөвхөн жин болон 3D дүрс өөр.</p></article>
+<article class="w"><h3 data-t="calcH">Эхлэх жин хаанаас гардаг вэ</h3><p data-t="calcP">Таны хүйсийн шинэхэн хүн ихэвчлэн нэг удаа өргөж чаддаг жинг голчлон <a href="https://strengthlevel.com/strength-standards">Strength Level сайтын хэрэглэгчдийн дүнгээс</a> авч, биеийн жинд тань тохируулаад тал орчмыг нь санал болгоно. Зарим дасгалд сайн өгөгдөл байхгүй тул өөрсдөө баримжаалсан. Заал бүрийн тренажёр өөр тул үүнийг зорилт биш, эхний туршилт гэж үзнэ үү.</p></article>
+<article class="w"><h3 data-t="fatH">Жин хасах тухай</h3><p data-t="fatP">Жинтэй дасгал нь жин хасах үед булчинг хадгалж, кардио нэмэлт энерги зарцуулна. Гэхдээ ихэнхийг нь хоол шийднэ. Өөх хаанаас хасагдахыг сонгох боломжгүй: <a href="https://doi.org/10.5114/HM.2022.110373">2022 оны тойм (13 судалгаа)</a> дасгал хийсэн хэсгийн өөх тусгайлан багасдаггүйг харуулсан.</p></article>
+<article><h3 data-t="mannersH">Заалны соёл</h3><p data-t="mannersP">Суудлаа арчина. Гантель, дискээ байранд нь тавина. Тренажёр дээр хүн байвал «Хэдэн сет үлдсэн бэ?» гэж асуух эсвэл «Солих» дээр дарна.</p></article>
+<article class="x"><h3 data-t="stopH">Хэзээ зогсох вэ</h3><p data-t="stopP">Хурц өвдөлт, үе мөчний өвдөлт, цээжний өвдөлт, бадайрах, толгой эргэх шинж мэдрэгдвэл зогсоно. Булчин хорсох, 1–3 хоног өвдөх нь хэвийн. Жирэмсэн, гэмтэлтэй эсвэл өвчтэй бол эхлээд эмчтэй зөвлөлдөнө.</p></article>
 </div></div></section>
 </main>
-<footer><div class="wrap"><p data-t="foot1">Дасгалуудыг гурван видеоноос авсан: Calisthenics For Beginners-ийн <a href="https://www.youtube.com/shorts/i58lU4-nntk">өгзөг ба гуяны ар тал</a>, Sarahndorough-ийн <a href="https://www.youtube.com/shorts/e7_zkMK53AU">ташаа өргөх тренажёр</a>, MDJ FITNESS-ийн <a href="https://www.youtube.com/watch?v=jmAKeW0Wssc">нурууны дасгал</a>. Хөлөөр болон цээжээр түлхэх дасгал, гэдэсний дасгал, долоо хоногийн дараалал, ташаа өргөх сетийн тоо, эхний хоёр долоо хоногийн хөнгөн хувилбарыг энд нэмсэн.</p><p data-t="foot2">3D биеийг <a href="https://github.com/makehumancommunity/makehuman">MakeHuman</a> (CC0)-аас авч, <a href="https://threejs.org">three.js</a>-ээр дүрсэлсэн. Тренажёрууд ерөнхий загвар тул танай заалных арай өөр харагдаж болно. Жин болон тэмдэглэсэн сет зөвхөн энэ хөтөч дээр хадгалагдана.</p></div></footer>
-<script type="module" src="app.js?v=38a5db29"></script>
+<footer><div class="wrap"><p data-t="foot1">Эхний дасгалуудыг гурван видеоноос авсан: Calisthenics For Beginners-ийн <a href="https://www.youtube.com/shorts/i58lU4-nntk">өгзөг ба гуяны ар тал</a>, Sarahndorough-ийн <a href="https://www.youtube.com/shorts/e7_zkMK53AU">ташаа өргөх тренажёр</a>, MDJ FITNESS-ийн <a href="https://www.youtube.com/watch?v=jmAKeW0Wssc">нурууны дасгал</a>. Энэ бол ерөнхий мэдээлэл бөгөөд эмчийн зөвлөгөө биш. Мэргэжлийн дасгалжуулагч шалгаагүй.</p><p data-t="foot2">3D биеийг <a href="https://github.com/makehumancommunity/makehuman">MakeHuman</a> (CC0)-аас авч, <a href="https://threejs.org">three.js</a>-ээр дүрсэлсэн. Тренажёрууд ерөнхий загвар тул танай заалных арай өөр харагдаж болно. Таны хариулт, жин, тэмдэглэсэн сет зөвхөн энэ хөтөч дээр хадгалагдана.</p></div></footer>
+<div class="timer" id="timer" hidden><span></span><b role="timer"></b><button></button></div>
+<script type="module" src="app.js?v=bd4140a7"></script>
 </body>
 </html>

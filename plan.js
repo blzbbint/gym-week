@@ -1,33 +1,85 @@
-// The plan itself. Edit this file to change days, sets or text.
-const BACK = 'https://www.youtube.com/watch?v=jmAKeW0Wssc&t=', GLUTE = 'https://www.youtube.com/shorts/i58lU4-nntk', THRUST = 'https://www.youtube.com/shorts/e7_zkMK53AU';
-// name, ko = Korean gym name, sets (from week 3), reps, unit, rest, steps, feel, avoid, video, note, down = the rep starts by lowering, words = which names the rep uses
-export const MOVES = {
-  legpress: { name: 'Leg press', ko: '레그 프레스', sets: 3, reps: '10–12', unit: 'reps', rest: '2 min', words: 'press', warn: 'The empty sled is already heavy. Do your first set with no plates.', steps: ['Sit with your back and hips flat against the pads.', 'Put your feet in the middle of the plate, about hip width.', 'Push the plate up a little, then turn the safety handles out.', 'Bend your knees to about 90 degrees, with your hips still on the seat.', 'Push through your whole foot until your legs are almost straight. When you finish, turn the safety handles back in.'], feel: 'The front of your thighs and your glutes.', avoid: 'Locking your knees hard, or letting your hips curl off the seat.' },
-  chest: { name: 'Chest press machine', ko: '체스트 프레스 머신', sets: 3, reps: '10–12', unit: 'reps', rest: '60–90 s', words: 'press', steps: ['Set the seat so the handles are level with the middle of your chest.', 'Sit with your back and head against the pad, feet flat.', 'Push the handles forward until your arms are almost straight.', 'Come back slowly until you feel a light stretch in your chest.'], feel: 'Your chest, the front of your shoulders and the back of your arms.', avoid: 'Shrugging your shoulders up, or lifting your back off the pad.' },
-  pallof: { name: 'Pallof press', ko: '팔로프 프레스', sets: 2, reps: '10', unit: 'reps each side', rest: '60 s', hold: 1, words: 'press', steps: ['Set the cable at chest height with one handle. Choose a light weight.', 'Stand side-on to the machine, one step away. Hold the handle at your chest with both hands.', 'Press your hands straight out and hold for 2 seconds. Don’t let the cable turn you.', 'Bring your hands back slowly. Finish one side, then turn around.'], feel: 'Deep in your waist, as you stop your body turning.', avoid: 'Leaning away from the machine or twisting towards it.' },
-  thrust: { name: 'Hip thrust machine', ko: '힙 쓰러스트 머신', sets: 3, reps: '10–12', unit: 'reps', rest: '2 min', steps: ['Sit with your back on the pad. Buckle the belt across your hips, like on a plane.', 'Step your feet out, about hip width. At the top your shins should be close to upright.', 'If there is a safety lever, release it.', 'Press up until your hips are level with your knees. Squeeze for 1 second, then lower all the way.'], feel: 'Glutes. If it is mostly thighs, move your feet a little further away.', avoid: 'Arching your back or letting your knees fall in.', video: THRUST },
-  abd: { name: 'Seated hip abduction', ko: '아웃타이 머신', sets: 3, reps: '12–15', unit: 'reps', rest: '60–90 s', steps: ['Sit right back, with the pads on the outside of your knees.', 'Set the lever so your legs start close together.', 'Push your knees apart as far as is comfortable. Pause for 1 second.', 'Return slowly. Don’t let the weights slam.'], feel: 'The upper, outer side of your glutes.', avoid: 'Bouncing with a weight that is too heavy.', video: GLUTE },
-  scurl: { name: 'Seated leg curl', ko: '시티드 레그 컬', sets: 3, reps: '10–12', unit: 'reps', rest: '60–90 s', steps: ['Line your knees up with the round joint of the machine.', 'Put the roller just above your heels and lock the thigh pad down.', 'Pull your heels down and under the seat.', 'Let them rise slowly until your legs are almost straight.'], feel: 'The back of your thighs.', avoid: 'Lifting your hips off the seat.', video: GLUTE },
-  bridge: { name: 'Glute bridge', ko: '글루트 브릿지', sets: 4, reps: '12–15', unit: 'reps', rest: '60–90 s', steps: ['Lie on a mat, knees bent, feet flat and close to your hips.', 'Push through your heels and lift your hips.', 'Squeeze for 1 second in a straight line from shoulders to knees.', 'Lower with control.'], feel: 'Glutes.', avoid: 'Pushing your lower back up instead of your hips.', video: GLUTE },
-  pull: { name: 'Assisted pull-up machine', ko: '어시스트 풀업 머신', sets: 4, reps: 'up to 10', unit: 'reps', rest: '2 min', warn: 'This stack is reversed. More weight makes it easier. Start with about 70% of your body weight.', steps: ['Set the pin.', 'Hold the handles, then put one knee on the pad, then the other.', 'Pull your chest up towards the handles, core tight.', 'Lower until your arms are straight. Step off one foot at a time, because the pad springs up.'], feel: 'The sides of your back, below the armpits.', avoid: 'Choosing a small number because it looks light. That is the hardest setting.', video: BACK + '232s' },
-  lat: { name: 'Lat pulldown', ko: '랫 풀다운', sets: 4, reps: '8–10', unit: 'reps', rest: '60–90 s', steps: ['Set the thigh pad so your legs are held down snugly.', 'Hold the bar a little wider than your shoulders, palms forward.', 'Lean back slightly. Drive your elbows down towards your ribs.', 'Stop with the bar just below your chin, then let it rise until you feel a stretch.'], feel: 'The sides of your back.', avoid: 'Swinging, or pulling the bar behind your neck.', video: BACK + '676s' },
-  row: { name: 'Seated cable row', ko: '시티드 케이블 로우', sets: 3, reps: '10–12', unit: 'reps', rest: '60–90 s', steps: ['Clip on the V-handle so your palms face each other.', 'Feet on the plates, knees soft, chest tall.', 'Pull the handle to your belly button and squeeze your shoulder blades together.', 'Reach forward slowly without rounding your back.'], feel: 'The middle of your back.', avoid: 'Rocking back and forth to move the weight.', video: BACK + '759s' },
-  push: { name: 'Straight-arm pushdown', ko: '케이블 암 풀다운', sets: 4, reps: '10', unit: 'reps', rest: '60–90 s', steps: ['Set the cable at the top with a straight bar.', 'Take one step back, arms long, with a slight lean forward.', 'Keep your elbows almost locked and sweep the bar down to your thighs.', 'Let it rise to about eye level.'], feel: 'Under your armpits and down your sides.', avoid: 'Bending your elbows, which turns it into an arm exercise.', video: BACK + '158s' },
-  high: { name: 'One-arm high row', ko: '하이 로우 머신', sets: 4, reps: '10', unit: 'reps each arm', rest: '60–90 s', steps: ['Set the seat so your chest sits on the pad and you can just reach the handle.', 'Hold one handle. Let that arm and shoulder stretch forward.', 'Drive your elbow down and back.', 'Return slowly to the full stretch. Change arms after the set.'], feel: 'The side and upper part of your back.', avoid: 'Twisting your body to finish the rep.', note: 'No machine? Kneel at a high cable and pull with a single handle.', video: BACK + '834s' },
-  dl: { name: 'Dumbbell stiff-leg deadlift', ko: '덤벨 스티프 레그 데드리프트', sets: 4, reps: '8–10', unit: 'reps', rest: '60–90 s', down: 1, steps: ['Stand tall with the dumbbells against your thighs, knees soft.', 'Push your hips straight back, as if closing a door with them.', 'Lower the dumbbells close to your legs, to about mid-shin, back flat.', 'Push your hips forward to stand.'], feel: 'A stretch in the back of your thighs, then your glutes.', avoid: 'Rounding your back. Only go as low as you can keep it flat.', video: GLUTE },
-  sumo: { name: 'Dumbbell sumo squat', ko: '덤벨 스모 스쿼트', sets: 4, reps: '10–12', unit: 'reps', rest: '60–90 s', down: 1, steps: ['Take a wide stance, toes turned out.', 'Hold one dumbbell with both hands between your legs.', 'Sit straight down, knees going the same way as your toes.', 'Push the floor away to stand.'], feel: 'Glutes and inner thighs.', avoid: 'Knees caving in or heels lifting.', video: GLUTE },
-  lcurl: { name: 'Lying leg curl', ko: '라잉 레그 컬', sets: 3, reps: '10–12', unit: 'reps', rest: '60–90 s', steps: ['Lie face down with your knees just off the edge of the pad.', 'Set the roller just above your heels.', 'Curl your heels towards your hips.', 'Lower slowly.'], feel: 'The back of your thighs.', avoid: 'Letting your hips pop up.', note: 'The video uses a dumbbell between the feet. The machine is easier to learn.', video: GLUTE },
-  kick: { name: 'Standing hip extension', ko: '케이블 킥백', sets: 3, reps: '12–15', unit: 'reps each leg', rest: '60–90 s', steps: ['Fix an ankle strap to the lowest cable, or use the glute machine if your gym has one.', 'Hold the frame and lean forward slightly.', 'Push one leg straight back, without swinging.', 'Return slowly. Finish one leg, then change.'], feel: 'The glute of the moving leg.', avoid: 'Arching your lower back to kick higher.', video: GLUTE },
-  splank: { name: 'Side plank', ko: '사이드 플랭크', sets: 2, reps: '15–30', unit: 'seconds each side', rest: '60 s', hold: 1, steps: ['Lie on your side with your elbow under your shoulder.', 'Lift your hips so your body is one straight line.', 'Breathe normally and hold.'], feel: 'The side of your waist.', avoid: 'Hips sinking. If it is too hard, bend your knees and rest on them.' },
-  crunch: { name: 'Crunch, legs on a bench', ko: '크런치', sets: 2, reps: '10–15', unit: 'reps', rest: '60 s', steps: ['Lie down with your calves on a bench.', 'Fingertips by your ears.', 'Breathe out and curl only your shoulders off the floor.', 'Lower slowly.'], feel: 'The front of your stomach.', avoid: 'Pulling your head forward with your hands.' },
-  hipr: { name: 'Bent-knee hip raise', ko: '리버스 크런치', sets: 2, reps: '8–12', unit: 'reps', rest: '60 s', steps: ['Lie on a mat, arms by your sides, knees bent.', 'Bring your knees towards your chest, then curl your hips off the floor.', 'Lower slowly, without letting your back arch.'], feel: 'Your lower stomach.', avoid: 'Swinging your legs for momentum.' }
+// The plan maker: from a few answers to days, exercises, sets, reps, rest and starting weights.
+// p = { sex: 'female' | 'male', goal, focus: [up to two groups], days: 2–5, kg: body weight, swap: { 'day-slot': exercise } }
+import { MOVES } from './moves.js';
+
+// sets, lowest reps, highest reps, rest in seconds. main = big lifts that use several muscles. cardio in minutes, at the end of each day.
+export const GOALS = {
+  lose: { main: [3, 12, 15, 90], other: [2, 12, 15, 60], cardio: 20, load: .9 },
+  muscle: { main: [3, 8, 12, 120], other: [3, 8, 12, 90], cardio: 0, load: 1 },
+  strong: { main: [3, 6, 8, 150], other: [3, 8, 10, 90], cardio: 0, load: 1.15 },
+  fit: { main: [3, 10, 12, 90], other: [2, 10, 12, 60], cardio: 12, load: 1 }
 };
-export const DAYS = [
-  { title: 'Glutes', short: 'Glutes', time: '45 min', text: 'Start with the hip thrust, while you are fresh.', moves: ['thrust', 'legpress', 'abd', 'scurl'] },
-  { title: 'Back', short: 'Back', time: '50 min', text: 'Pull-ups come first because they are the hardest.', moves: ['pull', 'lat', 'row', 'push', 'splank'] },
-  { title: 'Waist and walk', short: 'Waist', time: '35 min', text: 'An easy day. Walk for 20 minutes on a slight incline, at a pace where you can still talk. Then do the core.', moves: ['splank', 'pallof', 'hipr'] },
-  { title: 'Glutes, with dumbbells', short: 'Glutes', time: '55 min', text: 'Two dumbbell moves today. Use light ones and watch your back in the mirror.', moves: ['dl', 'sumo', 'lcurl', 'kick', 'abd'] },
-  { title: 'Back and chest', short: 'Back', time: '45 min', text: 'The chest press balances all the pulling. It is new today, and so is the high row, so take both slowly.', cover: 'high', moves: ['lat', 'chest', 'high', 'row'] },
-  { title: 'Waist and walk', short: 'Waist', time: '35 min', text: 'Like day 3, with crunches in place of the Pallof press. It is optional, so skip it if you are tired.', moves: ['crunch', 'hipr', 'splank'] },
-  { title: 'Rest', short: 'Rest', time: '', text: 'No gym. Sleep, eat normally and take a gentle walk if you like. Next week, repeat the plan and try to add one rep or one small weight step.', moves: [] }
-];
+export const GROUPS = ['chest', 'back', 'shoulders', 'arms', 'glutes', 'legs', 'abs'];
+
+// What can fill each place in a workout. The first ones are the easiest to learn. The rest are used later in the week, or when a machine is busy.
+const SLOTS = {
+  squat: ['legpress', 'goblet', 'hack', 'smith', 'split', 'stepup'], knee: ['legext', 'split', 'stepup', 'goblet'], ham: ['scurl', 'lcurl', 'dl', 'backext'], calf: ['calf', 'scalf'], inner: ['adduct', 'sumo'],
+  glute: ['thrust', 'sumo', 'bridge', 'dl', 'stepup'], side: ['abd', 'kick'], kick: ['kick', 'bridge', 'abd'],
+  press: ['chest', 'dbench', 'pushup', 'incline'], incline: ['incline', 'dbench', 'chest', 'pushup'], fly: ['pec', 'fly'],
+  down: ['lat', 'pull', 'push'], row: ['row', 'csrow', 'onerow', 'high'], sweep: ['push', 'backext', 'high'],
+  over: ['shoulder', 'dpress'], delt: ['lateral', 'mlat'], rear: ['rear', 'face'],
+  curl: ['preacher', 'dcurl', 'ccurl'], tri: ['pushdown', 'sdip', 'ohtri', 'dip'],
+  core: ['plank', 'abm', 'crunch', 'ccrunch', 'knee', 'hipr'], waist: ['pallof', 'splank']
+};
+const MAIN = ['squat', 'glute', 'press', 'incline', 'down', 'row', 'over'], CARDIO = ['tread', 'bike', 'ellip', 'erg', 'stair'];
+const FOCUS = { chest: ['fly', 'incline', 'press'], back: ['row', 'down', 'sweep'], shoulders: ['delt', 'rear', 'over'], arms: ['curl', 'tri', 'curl'], glutes: ['glute', 'side', 'kick'], legs: ['squat', 'knee', 'calf'], abs: ['core', 'waist', 'core'] };
+const FULL = [['squat', 'press', 'row', 'ham', 'delt', 'core'], ['glute', 'down', 'over', 'knee', 'curl', 'waist'], ['squat', 'incline', 'row', 'ham', 'tri', 'core']];
+const TWO = [['squat', 'press', 'down', 'ham', 'delt', 'core'], ['glute', 'row', 'incline', 'knee', 'over', 'waist']];
+const UPPER = [['press', 'down', 'over', 'row', 'curl', 'tri'], ['incline', 'row', 'delt', 'down', 'tri', 'curl']], LOWER = [['squat', 'ham', 'glute', 'calf', 'core'], ['glute', 'knee', 'ham', 'side', 'waist']];
+const DROP = ['calf', 'inner', 'waist', 'curl', 'tri', 'rear', 'delt', 'core', 'knee', 'ham', 'over']; // what goes first when a day gets too long
+const WEEKDAYS = { 2: [0, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 4, 5] };
+const isUpper = g => ['chest', 'back', 'shoulders', 'arms'].includes(g), groupOf = s => MOVES[SLOTS[s][0]].group;
+
+export function makePlan(p) {
+  const n = p.days, focus = p.focus || [], g = GOALS[p.goal];
+  const days = (n === 2 ? TWO : n === 3 ? FULL : [UPPER[0], LOWER[0], UPPER[1], LOWER[1]]).map((slots, i) => ({ type: n < 4 ? 'full' : i % 2 ? 'lower' : 'upper', slots: [...slots] }));
+  for (const f of [...focus].reverse()) { // a focus muscle gets one more exercise on two days, near the start while you are fresh
+    const on = n < 4 ? [days[0], days[n - 1]] : days.filter(d => d.type === (isUpper(f) ? 'upper' : 'lower'));
+    for (const d of on) {
+      const extra = FOCUS[f].find(s => !d.slots.includes(s)) || FOCUS[f][0], small = ['arms', 'abs'].includes(f), first = d.slots.findIndex(s => groupOf(s) === f);
+      if (!small && first > 0) d.slots.unshift(...d.slots.splice(first, 1));
+      d.slots.splice(small ? d.slots.length - 1 : 1, 0, extra);
+    }
+  }
+  if (n === 5) days.push({ type: 'extra', slots: focus.length === 0 ? ['fly', 'rear', 'curl', 'tri', 'side', 'core'] : focus.length === 1 ? [...FOCUS[focus[0]], focus[0] === 'abs' ? 'side' : 'core'] : [...FOCUS[focus[0]].slice(0, 2), ...FOCUS[focus[1]].slice(0, 2), focus.includes('abs') ? FOCUS[focus.find(f => f !== 'abs')][2] : 'core'] });
+  const max = n < 4 && g.cardio < 20 ? 7 : 6, used = new Set();
+  return days.map((d, i) => {
+    while (d.slots.length > max) { const s = DROP.find(s => d.slots.includes(s) && !focus.includes(groupOf(s))) || d.slots.findLast((s, i) => d.slots.some((o, j) => j !== i && groupOf(o) === groupOf(s))) || d.slots.at(-1); d.slots.splice(d.slots.lastIndexOf(s), 1) }
+    const here = [], moves = d.slots.map((s, k) => {
+      const all = SLOTS[s], own = p.swap?.[`${i}-${k}-${s}`], free = all.filter(id => !here.includes(id));
+      const id = own && free.includes(own) ? own : free.find(id => !used.has(id)) || free[0] || all[0]; here.push(id); used.add(id);
+      return { id, key: `${i}-${k}-${s}`, options: all, main: MAIN.includes(s), focus: focus.includes(MOVES[id].group) };
+    }).map(m => ({ ...m, options: m.options.filter(id => id === m.id || !here.includes(id)), ...scheme(p.goal, m.id, m.main, m.focus) }));
+    for (const m of [...moves].reverse()) if (!m.main && m.sets > 2 && minutes({ moves, cardio: g.cardio && { min: g.cardio } }, true) > 70) m.sets--; // keep it to about 70 minutes
+    const min = g.cardio && (d.type === 'extra' ? g.cardio + 5 : g.cardio), cardio = min || d.type === 'extra' ? { id: p.swap?.[`${i}-cardio`] || CARDIO[i % CARDIO.length], min: min || 15, key: `${i}-cardio`, options: CARDIO } : null;
+    return { type: d.type, n: i, letter: 'ABC'[i], weekday: WEEKDAYS[n][i], half: d.type === 'upper' || d.type === 'lower' ? (i >> 1) + 1 : 0, moves, cardio, focus };
+  });
+}
+
+// Sets, reps and rest for one exercise
+export function scheme(goal, id, main = false, focus = false) {
+  const m = MOVES[id], [sets, lo, hi, rest] = GOALS[goal][main ? 'main' : 'other'];
+  if (m.group === 'cardio') return { sets: 1, lo: GOALS[goal].cardio || 15, hi: GOALS[goal].cardio || 15, rest: 0 };
+  if (m.sec) return { sets, lo: 20, hi: 40, rest: 60 };
+  if (m.group === 'abs') return { sets, lo: 10, hi: 15, rest: 60 };
+  return { sets: Math.min(4, sets + (focus ? 1 : 0)), lo, hi, rest };
+}
+
+export const minutes = (d, full) => Math.round((5 + d.moves.reduce((a, m) => a + 1.5 + (full ? m.sets : 2) * ((MOVES[m.id].sec ? m.lo : m.hi * 3.2) * (MOVES[m.id].per ? 2 : 1) + m.rest) / 60, 0) + (d.cardio ? d.cardio.min + 1 : 0)) / 5) * 5;
+
+// A careful first weight: about 55% of what a new lifter can do once, scaled to body weight. Meant to feel light on day one.
+const STEP = { stack: 5, cable: 2.5, disc: 2.5, plates: 5, bar: 5, help: 5 };
+export function startWeight(p, id) {
+  const { load } = MOVES[id]; if (!load) return null;
+  const [how, man, woman, count] = load, male = p.sex === 'male', kg = Math.max(40, Math.min(130, p.kg)), base = male ? man : woman;
+  if (how === 'plates' || how === 'bar') return { how, kg: 0, count };
+  if (how === 'help') return { how, kg: Math.round(kg * base / 5) * 5, count };
+  const raw = .55 * base * (kg / (male ? 75 : 60)) ** .67 * GOALS[p.goal].load;
+  return { how, count, kg: how === 'db' ? Math.max(1, raw < 10 ? Math.floor(raw) : Math.floor(raw / 2) * 2) : Math.max(STEP[how], Math.round(raw / STEP[how]) * STEP[how]) };
+}
+// One step heavier (dir 1) or lighter (dir -1). On machines that help you, harder means less weight.
+export function stepWeight(how, kg, dir) {
+  if (how === 'help') return Math.max(0, kg - 5 * dir);
+  const s = how === 'db' ? (dir > 0 ? kg >= 10 : kg > 10) ? 2 : 1 : STEP[how];
+  return Math.max(how === 'plates' || how === 'bar' ? 0 : how === 'db' ? 1 : s, kg + s * dir);
+}
