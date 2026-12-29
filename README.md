@@ -36,7 +36,14 @@ The site opens in Mongolian. The МН / EN switch is at the top of the page, and
 https://blzbbint.github.io/gym-week/?lang=en
 ```
 
-After changing text, run `node tools/check_lang.mjs`. It lists anything missing in either language.
+## After any change
+
+```sh
+node tools/check_lang.mjs   # is every text in both languages?
+node tools/stamp.mjs        # gives the files a new version
+```
+
+Always run the second one before you push. Without it, visitors can get the new page with old scripts from their browser's cache for a few minutes, which breaks things like the language switch.
 
 ## Rebuild the body
 

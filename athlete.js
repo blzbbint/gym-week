@@ -10,7 +10,7 @@ const basis = (dir, hint) => {
 const turn = (d0, h0, d1, h1) => new Q().setFromRotationMatrix(basis(d1, h1).multiply(basis(d0, h0).transpose()));
 
 export async function loadAthlete(base = 'assets/') {
-  const meta = await fetch(base + 'body.json').then(r => r.json()), bin = atob(meta.data), buf = new Uint8Array(bin.length);
+  const meta = await fetch(base + 'body.json' + new URL(import.meta.url).search).then(r => r.json()), bin = atob(meta.data), buf = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
   return new Athlete(meta, buf.buffer);
 }

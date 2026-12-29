@@ -3,7 +3,7 @@
 // To fix a translation, edit the matching line below. tools/check_lang.mjs reports anything missing.
 export const UI = {
   en: {
-    title: 'Back, glutes and waist week', day: n => `Day ${n}`, dayTitle: (n, t) => `Day ${n}. ${t}.`, restTile: 'No gym. Sleep, eat and walk.',
+    title: 'Back, glutes and waist week', about: 'A 7-day beginner gym plan for back, glutes and waist. Every exercise shown in interactive 3D.', day: n => `Day ${n}`, dayTitle: (n, t) => `Day ${n}. ${t}.`, restTile: 'No gym. Sleep, eat and walk.',
     weeks: ['Weeks 1–2', 'Week 3 on'], sets: 'sets', rest: 'rest', helps: m => `${m} helps`, feel: 'Feel it', avoid: 'Avoid', video: 'Watch it in the video', photos: 'See real photos',
     done: 'Sets done today', set: n => `Set ${n}`, log: 'My weight and seat', logHint: '15 kg, seat 4', labels: 'Labels', play: 'Play', pause: 'Pause',
     views: { best: 'Best', front: 'Front', side: 'Side', back: 'Back', feet: 'Feet', head: 'Head' },
@@ -12,7 +12,7 @@ export const UI = {
     muscles: { glute: 'Glutes', gmed: 'Side glutes', ham: 'Hamstrings', adductor: 'Inner thighs', lat: 'Lats', midback: 'Middle back', abs: 'Abs', oblique: 'Side waist', quad: 'Front thighs', chest: 'Chest', delt: 'Front shoulders', tricep: 'Triceps' }
   },
   mn: {
-    title: 'Нуруу, өгзөг, бэлхүүсний 7 хоног', day: n => `${n}-р өдөр`, dayTitle: (n, t) => `${n}-р өдөр. ${t}.`, restTile: 'Заал байхгүй. Унтаж, хооллож, алхана.',
+    title: 'Нуруу, өгзөг, бэлхүүсний 7 хоног', about: 'Нуруу, өгзөг, бэлхүүсний 7 хоногийн хөтөлбөр. Анхлан суралцагчдад зориулж, дасгал бүрийг 3D-ээр харуулна.', day: n => `${n}-р өдөр`, dayTitle: (n, t) => `${n}-р өдөр. ${t}.`, restTile: 'Заал байхгүй. Унтаж, хооллож, алхана.',
     weeks: ['1–2 долоо хоног', '3-аас хойш'], sets: 'сет', rest: 'амралт', helps: m => `${m} (туслах)`, feel: 'Мэдрэх', avoid: 'Болохгүй', video: 'Видеог үзэх', photos: 'Бодит зураг үзэх',
     done: 'Өнөөдөр хийсэн сет', set: n => `${n}-р сет`, log: 'Миний жин ба суудал', logHint: '15 кг, суудал 4', labels: 'Нэрс', play: 'Тоглуулах', pause: 'Зогсоох',
     views: { best: 'Ерөнхий', front: 'Урд', side: 'Хажуу', back: 'Ар', feet: 'Хөл', head: 'Толгой' },

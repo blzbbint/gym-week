@@ -107,7 +107,7 @@ const draw = () => {
 };
 
 const speak = () => { // everything outside the day section
-  const T = ui(); document.documentElement.lang = lang; document.title = T.title; $('bar').setAttribute('aria-label', T.aria.days);
+  const T = ui(); document.documentElement.lang = lang; document.title = T.title; document.querySelector('meta[name=description]').content = T.about; $('bar').setAttribute('aria-label', T.aria.days);
   for (const [el, mn] of page) el.innerHTML = lang === 'mn' ? mn : PAGE_EN[el.dataset.t];
   for (const b of $('lang').children) b.setAttribute('aria-pressed', b.dataset.lang === lang);
   $('week').innerHTML = DAYS.map((_, i) => { const d = dayOf(i); return `<a href="#day-${i + 1}"><p><span>${T.day(i + 1)}${d.time ? ' · ' + d.time : ''}</span><strong>${d.title}</strong>${d.moves.length ? '' : `<span>${T.restTile}</span>`}</p>${d.moves.length ? `<img src="assets/stills/${d.cover || d.moves[0]}.webp" alt="" loading="lazy">` : ''}</a>` }).join('');
