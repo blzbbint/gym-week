@@ -22,11 +22,16 @@ Then open http://localhost:8000. It needs a local server, because browsers block
 | `index.html` | Page layout and the Mongolian page text. |
 | `gym.js`, `gym-upper.js`, `gym-lower.js`, `gym-cardio.js` | The 3D scenes: pose at each moment, machine, camera and labels. |
 | `kit.js` | Machine parts: pads, weight stacks, cables, dumbbells. |
-| `athlete.js` | Loads a body, colours clothing and muscles, and solves poses from hand and foot targets. |
-| `stage.js` | Lighting and rendering. One WebGL renderer serves every card. |
+| `surface.js` | Materials from photo textures (rubber floor, vinyl, worn metal, cloth), soft shadows, and the gym hall around the athlete. |
+| `film.js` | What a camera adds: contact shade, lamp glow, haze, film colours, grain. |
+| `athlete.js` | Loads a body, draws skin, cloth and muscles, and solves poses from hand and foot targets. |
+| `stage.js` | Lamps, camera and labels. One WebGL renderer serves every card. |
 | `app.js` | Setup, plan, library, set ticks, rest timer and weights. |
 | `assets/female.json`, `assets/male.json` | The body meshes, made by `tools/build_body.py`. |
+| `assets/tex` | Photo textures, skin, shoes, hair and the gym hall. |
 | `assets/stills/f`, `assets/stills/m` | Pictures shown while 3D loads, in lists, or if a device can't run it. |
+
+On a slow phone the 3D gives up some sharpness first, then contact shade and lamp glow. If WebGL is missing, the pictures stay.
 
 Answers, weights and ticked sets stay in the visitor's browser (`localStorage`). Nothing is sent anywhere.
 
@@ -63,19 +68,26 @@ node tools/stamp.mjs        # gives the files a new version
 
 Always run the second one before you push. Without it, visitors can get the new page with old scripts from their browser's cache for a few minutes.
 
-## Rebuild the bodies
+## Rebuild the 3D assets
+
+Only needed to change a body, a texture, the hall or a scene's picture. Each script says at the top what it reads.
 
 ```sh
 git clone --depth 1 https://github.com/makehumancommunity/makehuman
-pip install numpy scipy scikit-image fast-simplification
-python3 tools/build_body.py makehuman/makehuman/data assets female
-python3 tools/build_body.py makehuman/makehuman/data assets male
+npm pack ara3d-data @pmndrs/assets aframe-enviropacks fitout-assets      # unpack each one
+pip install numpy scipy scikit-image fast-simplification pillow playwright
+python3 tools/build_body.py makehuman/makehuman/data ara3d-data/package/assets assets female     # then male
+python3 tools/build_textures.py <textures folder> assets/tex
+python3 -m http.server 8101 &
+python3 tools/build_room.py hall.npy       # hdri/hall.exr from @pmndrs/assets, saved as a float32 array
+python3 tools/build_stills.py female 0 1   # then male
 ```
 
 ## Credits
 
 - First exercises: [glutes and hamstrings](https://www.youtube.com/shorts/i58lU4-nntk) (Calisthenics For Beginners), [hip thrust machine](https://www.youtube.com/shorts/e7_zkMK53AU) (Sarahndorough), [back workout](https://www.youtube.com/watch?v=jmAKeW0Wssc) (MDJ FITNESS). The rest were added.
-- Bodies: [MakeHuman](https://github.com/makehumancommunity/makehuman) assets, CC0.
+- Bodies, skin, hair, shoes: [MakeHuman](https://github.com/makehumancommunity/makehuman) and its community, CC0. The shoe photo's maker's marks are painted out.
+- Photo textures: [Poly Haven](https://polyhaven.com) (gym hall light, leather), [ambientCG](https://ambientcg.com) (cloth, metal), [pmndrs/assets](https://github.com/pmndrs/assets) (folds and weave). All CC0.
 - 3D library: [three.js](https://threejs.org) r180, MIT. See `vendor/three-LICENSE.txt`.
 
 General fitness information, not medical advice. Not checked by a trainer.

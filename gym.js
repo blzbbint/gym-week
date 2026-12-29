@@ -203,4 +203,4 @@ export const GYM = {
   ...UPPER, ...LOWER, ...CARDIO
 };
 
-export function buildMachine(id) { const k = new Kit(); GYM[id].build(k); return { group: k.group, towers: k.towers, update: (t, j) => k.live.forEach(f => f(t, j)) } }
+export function buildMachine(id) { const k = new Kit(); GYM[id].build(k); k.settle(); return { group: k.group, towers: k.towers, update: (t, j) => k.live.forEach(f => f(t, j)) } }

@@ -63,7 +63,7 @@ export const LOWER = {
   },
   stepup: {
     hit: { glute: 1, quad: .85 }, cam: { az: 14, el: 8, d: 4.1, at: [.08, .86, 0] }, pose: stepup,
-    build: k => { k.box([.32, .29, 0], [.5, .06, .7], MAT.touch, 0, .02); both(s => { k.beam([.12, .02, s * .3], [.12, .27, s * .3], .05, .05); k.beam([.52, .02, s * .3], [.52, .27, s * .3], .05, .05); k.beam([.12, .12, s * .3], [.52, .12, s * .3], .04, .04); k.bell(t => { const g = stepup(t).arms.grip; return V(g[0], g[1], s * g[2]) }, [1, 0, 0]) }) },
+    build: k => { k.box([.32, .29, 0], [.5, .06, .7], MAT.step, 0, .02); both(s => { k.beam([.12, .02, s * .3], [.12, .27, s * .3], .05, .05); k.beam([.52, .02, s * .3], [.52, .27, s * .3], .05, .05); k.beam([.12, .12, s * .3], [.52, .12, s * .3], .04, .04); k.bell(t => { const g = stepup(t).arms.grip; return V(g[0], g[1], s * g[2]) }, [1, 0, 0]) }) },
     tags: [['Whole foot on the box', () => V(.34, .33, .16), 50, 36], ['Dumbbells', (j, t) => { const g = stepup(t).arms.grip; return V(g[0] - .1, g[1], g[2]) }, -60, 10]]
   },
   adduct: {
@@ -80,7 +80,7 @@ export const LOWER = {
   calf: {
     hit: { calf: 1 }, cam: { az: -28, el: 7, d: 4.2, at: [.1, .86, 0] }, pose: calf,
     build: k => {
-      k.box([.1, .085, 0], [.24, .1, .5], MAT.touch, 0, .025); k.beam([-.3, .03, 0], [.7, .03, 0], .08, .1); k.beam([.05, .03, -.32], [.05, .03, .32]);
+      k.box([.1, .085, 0], [.24, .1, .5], MAT.step, 0, .025); k.beam([-.3, .03, 0], [.7, .03, 0], .08, .1); k.beam([.05, .03, -.32], [.05, .03, .32]);
       const s0 = t => V(calf(t).hip[0], calf(t).hip[1] + .49); both(s => { k.move(k.box([0, 0, 0], [.26, .08, .11], MAT.touch), (o, t) => o.position.copy(s0(t)).add(V(.01, 0, s * .15))); k.link(.022, MAT.frame, t => [s0(t).add(V(.08, .035, s * .15)), V(.6, 1.42, s * .15)]); k.link(.016, MAT.touch, t => { const g = calf(t).arms.grip; return [V(g[0], g[1], s * .2), V(g[0], g[1], s * .34)] }); k.link(.014, MAT.frame, t => { const g = calf(t).arms.grip; return [V(g[0], g[1], s * .2), s0(t).add(V(.2, .02, s * .15))] }) });
       k.beam([.62, .04, -.2], [.62, 1.45, -.2], .08, .06); k.beam([.62, .04, .2], [.62, 1.45, .2], .08, .06); k.beam([.62, 1.42, -.22], [.62, 1.42, .22], .08, .06); k.stack(.9, 0, t => t * .2, 1.6)
     },
@@ -89,7 +89,7 @@ export const LOWER = {
   scalf: {
     hit: { calf: 1 }, cam: { az: 22, el: 9, d: 3.3, at: [.08, .62, 0] }, pose: scalf,
     build: k => {
-      k.chair([-.1, .55], 90, { back: false }); k.box([.42, .13, 0], [.16, .08, .46], MAT.touch, 0, .025); k.beam([.42, .04, 0], [.42, .1, 0], .1, .1);
+      k.chair([-.1, .55], 90, { back: false }); k.box([.42, .13, 0], [.16, .08, .46], MAT.step, 0, .025); k.beam([.42, .04, 0], [.42, .1, 0], .1, .1);
       const p = t => { const n = scalfKnee(t); return V(n[0] - .03, n[1] + .105) }; k.move(k.box([0, 0, 0], [.16, .09, .44], MAT.touch), (o, t) => o.position.copy(p(t))); k.link(.022, MAT.frame, t => [p(t).add(V(.05, .045)), V(.78, .62)]); k.beam([.78, .04, 0], [.78, .64, 0], .07, .07); k.beam([.4, .04, 0], [.82, .04, 0], .08, .1); k.beam([.8, .04, -.26], [.8, .04, .26]);
       const e = t => { const a = p(t).add(V(.05, .045)), b = V(.78, .62); return b.clone().add(b.clone().sub(a).normalize().multiplyScalar(.2)) }; k.link(.022, MAT.frame, t => [V(.78, .62), e(t)]); k.link(.018, MAT.chrome, t => [e(t).setZ(-.16), e(t).setZ(.16)]); both(s => k.move(k.plate([0, 0, 0], .13), (o, t) => o.position.copy(e(t)).setZ(s * .1)))
     },

@@ -1,0 +1,15 @@
+<!DOCTYPE html><!-- Draws the still pictures. Run tools/build_stills.py, not this page. -->
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script><script type="module">
+import { createStage } from '../stage.js'; import { GYM } from '../gym.js';
+const q = new URLSearchParams(location.search), sex = q.get('sex'), part = +q.get('part'), of = +q.get('of'), only = q.get('only');
+const std = { hip: [0, .835], a: 90, hd: 90, legs: { ankle: [0, .1, .115], pole: [1, 0, .1], toe: 0, out: .2 }, arms: { grip: [.03, .815, .265], palm: [-.35, 0, -1], fingers: [.12, -1, 0], elbow: [-1, 0, .25], clav: 0, open: 1 } };
+const big = Object.keys(GYM), extra = (id, az, el, d, y, hit = {}) => { GYM[id] = { hit, cam: { az, el, d, at: [0, y, 0] }, pose: () => std, build: () => { }, tags: [] } };
+extra('body', 62, 5, 3.0, .82); extra('m-abs', 38, 4, 1.5, 1.02, { abs: 1, oblique: 1 }); extra('m-arms', 62, 4, 1.6, 1.14, { bicep: 1, tricep: 1 }); extra('m-back', -128, 5, 1.8, 1.12, { lat: 1, midback: 1, lowback: 1, reardelt: 1 }); extra('m-chest', 52, 4, 1.6, 1.17, { chest: 1 });
+extra('m-glutes', -128, 5, 1.55, .83, { glute: 1, gmed: 1 }); extra('m-legs', 58, 5, 2.1, .48, { quad: 1, ham: 1, calf: 1, adductor: 1 }); extra('m-shoulders', 50, 5, 1.5, 1.27, { delt: 1, reardelt: 1 });
+const s = await createStage('../assets/'); s.film.grain = 0; await s.load(sex); window.out = {};
+for (const id of Object.keys(GYM).filter((k, i) => only ? only.split(',').includes(k) : i % of === part)) {
+  const c = document.createElement('canvas'); [c.width, c.height] = big.includes(id) ? [760, 704] : [400, 400]; await s.wait(id);
+  s.draw(c, id, GYM[id].loop ? .2 : 1, { sex, labels: false }); out[id] = c.toDataURL('image/webp', .8); await new Promise(r => setTimeout(r));
+}
+window.done = 1;
+</script>

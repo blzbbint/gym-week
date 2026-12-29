@@ -11,7 +11,6 @@ const put = (k, v) => { try { localStorage.setItem(k, typeof v === 'string' ? v 
 const json = (k, or) => { try { return JSON.parse(get(k)) ?? or } catch { return or } };
 const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const isDark = () => getComputedStyle(document.documentElement).colorScheme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme:dark)').matches);
 const now = new Date(), today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].join('-');
 const PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>', PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>';
 const lying = ['thrust', 'bridge', 'splank', 'crunch', 'hipr', 'lcurl', 'dbench', 'pushup', 'plank'];
@@ -42,7 +41,8 @@ const rep = (s, m) => {
 const word = (w, m) => typeof w === 'number' ? ui().words[m.words || (m.hold ? 'hold' : m.down ? 'down' : 'up')][w] : ui().words[w];
 
 // ---- 3D players ----
-let stage = null, quality = Math.min(devicePixelRatio || 1, 2), slow = 0, last = 0;
+let stage = null, slow = 0, last = 0, beat = 0;
+const pace = { q: Math.min(devicePixelRatio || 1, 2), fine: true, ...(json('gym-pace', {}).day === today ? json('gym-pace', {}) : {}), day: today }; // sharpness and light effects step down on a phone that cannot keep up
 const players = new Set();
 const seen = new IntersectionObserver(es => es.forEach(e => { e.target.player.on = e.isIntersecting; e.target.player.dirty = true }), { rootMargin: '60px' });
 
@@ -72,21 +72,20 @@ class Player {
     if (!this.ui && !still) { this.az = GYM[this.id].cam.az + Math.sin(this.s * .35) * 16; this.dirty = true }
     const k = 1 - Math.exp(-dt * 9); for (const a of ['az', 'el']) { const to = a === 'az' ? this.toAz : this.toEl; if (this.ui && Math.abs(to - this[a]) > .05) { this[a] += (to - this[a]) * k; this.dirty = true } }
     if (!this.dirty) return;
-    const r = this.box.getBoundingClientRect(), w = Math.round(r.width * quality), h = Math.round(r.height * quality); if (!w) return;
+    const r = this.box.getBoundingClientRect(), w = Math.round(r.width * pace.q), h = Math.round(r.height * pace.q); if (!w) return;
     if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h }
-    if (!stage.draw(this.canvas, this.id, this.t, { sex: this.sex, az: this.az, el: this.el, labels: this.labels, tag, dark: isDark(), zoom: !this.ui && r.width < r.height ? .78 : 1, k: quality * Math.min(1, r.width / 380) })) return;
+    if (!stage.draw(this.canvas, this.id, this.t, { sex: this.sex, az: this.az, el: this.el, labels: this.labels, tag, fine: pace.fine, zoom: !this.ui && r.width < r.height ? .78 : 1, k: pace.q * Math.min(1, r.width / 380) })) return;
     this.dirty = false; this.box.classList.add('live');
   }
 }
 const tick = ms => {
   const dt = Math.min(.1, (ms - last) / 1000); last = ms; let busy = false;
-  for (const p of players) if (p.on) { busy ||= p.run; p.frame(dt) }
-  if (busy) { slow = slow * .95 + dt * .05; if (slow > .034 && quality > 1) { quality = Math.max(1, quality * .8); slow = 0; players.forEach(p => { p.dirty = true }) } }
+  beat++; let n = 0; for (const p of players) if (p.on) { busy ||= p.run; n++; if (p.ui || still || (beat + n) % 2) p.frame(p.ui ? dt : dt * 2) } // the two on the front page take turns
+  if (busy) { slow = slow * .95 + dt * .05; if (slow > .036 && (pace.fine || pace.q > .8)) { if (pace.q > 1.5) pace.q *= .8; else if (pace.fine) pace.fine = false; else pace.q = Math.max(.8, pace.q * .8); slow = 0; put('gym-pace', pace); redraw() } }
   requestAnimationFrame(tick);
 };
 const redraw = () => players.forEach(p => { p.dirty = true });
-addEventListener('resize', redraw); matchMedia('(prefers-color-scheme:dark)').addEventListener('change', redraw);
-new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+addEventListener('resize', redraw);
 const clearPlayers = () => { for (const p of players) if (!p.box.isConnected || p.ui || view !== 'home') { seen.unobserve(p.box); players.delete(p) } };
 
 // ---- weights: a suggestion first, then whatever the person has saved ----
