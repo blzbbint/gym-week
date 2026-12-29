@@ -115,6 +115,10 @@ M = {
  'midback': ell((.38, shY - .55, -.9), (.95, 1.15, 1.3)) * back * ss(.05, .16, X) * torso,
  'abs': ss(hip[1] + .55, hip[1] + 1.0, Y) * (1 - ss(sp3 + .75, sp3 + 1.25, Y)) * frontN * (1 - ss(.5, .72, X)),
  'oblique': ss(hip[1] + .7, hip[1] + 1.15, Y) * (1 - ss(sp3 + .5, sp3 + 1.1, Y)) * ss(.35, .75, np.abs(N[:, 0])) * ss(.6, .8, X) * torso,
+ 'quad': ss(hip[1] - .7, hip[1] - 1.3, Y) * ss(knee[1] + .05, knee[1] + .75, Y) * ss(.0, .5, N[:, 2]) * torso,
+ 'chest': ell((.68, shY - .62, .9), (.86, .8, 1.5)) * ss(-.05, .35, N[:, 2]) * ss(.03, .14, X) * torso,
+ 'delt': ell((shX + .12, shY - .12, .35), (.62, .72, .62)) * ss(-.1, .4, N[:, 2] + .35 * np.abs(N[:, 0])),
+ 'tricep': W[:, [BI['upperarm.L'], BI['upperarm.R']]].sum(1) * ss(0, .5, -N[:, 2]) * ss(.25, .6, X - shX) * (1 - ss(1.05, 1.4, X - shX)),
 }
 def smooth_mask(m, k=4):
     for _ in range(k):
@@ -126,7 +130,7 @@ M = {k: smooth_mask(v) for k, v in M.items()}
 
 # ---- eyeballs keep the face closed ----
 parts = []  # (pos, tri, weights, kind, masks, rest)
-def add(P, T_, Wt, kind, mk=None): parts.append((P, T_, Wt, kind, mk if mk is not None else np.zeros((len(P), 8))))
+def add(P, T_, Wt, kind, mk=None): parts.append((P, T_, Wt, kind, mk if mk is not None else np.zeros((len(P), len(M)))))
 idx = -np.ones(len(V), int); idx[used] = np.arange(len(used))
 add(V[used], idx[tri], W[used], 0, np.stack([M[k][used] for k in M], 1))
 for g in ('helper-l-eye', 'helper-r-eye'):
@@ -181,7 +185,7 @@ lo, hi = pos.min(0), pos.max(0)
 Q = np.round((pos - lo) / (hi - lo) * 65535).astype(np.uint16)
 wq = np.round(np.concatenate(ww) * 255).astype(int); wq[:, 0] += 255 - wq.sum(1)
 bufs = {'position': Q, 'normal': np.round(np.concatenate(nr) * 127).astype(np.int8), 'skinIndex': np.concatenate(wi).astype(np.uint8), 'skinWeight': wq.astype(np.uint8),
-        'maskA': np.round(np.concatenate(mk)[:, :4] * 255).astype(np.uint8), 'maskB': np.round(np.concatenate(mk)[:, 4:] * 255).astype(np.uint8), 'kind': np.concatenate(kind).astype(np.uint8)[:, None], 'index': idxs.reshape(-1, 1)}
+        'maskA': np.round(np.concatenate(mk)[:, :4] * 255).astype(np.uint8), 'maskB': np.round(np.concatenate(mk)[:, 4:8] * 255).astype(np.uint8), 'maskC': np.round(np.concatenate(mk)[:, 8:] * 255).astype(np.uint8), 'kind': np.concatenate(kind).astype(np.uint8)[:, None], 'index': idxs.reshape(-1, 1)}
 blob, meta = b'', {}
 for k, a in bufs.items():
     blob += b'\0' * (-len(blob) % 4); meta[k] = dict(offset=len(blob), count=len(a), size=a.shape[1], type=a.dtype.name); blob += a.astype(a.dtype.newbyteorder('<')).tobytes()

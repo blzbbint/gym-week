@@ -27,23 +27,24 @@ class Athlete {
     g.setAttribute('skinWeight', new THREE.BufferAttribute(get('skinWeight'), 4, true));
     g.setAttribute('maskA', new THREE.BufferAttribute(get('maskA'), 4, true));
     g.setAttribute('maskB', new THREE.BufferAttribute(get('maskB'), 4, true));
+    g.setAttribute('maskC', new THREE.BufferAttribute(get('maskC'), 4, true));
     g.setAttribute('kind', new THREE.BufferAttribute(Float32Array.from(get('kind')), 1));
     g.setIndex(new THREE.BufferAttribute(get('index'), 1));
 
-    this.u = { hiA: { value: new THREE.Vector4() }, hiB: { value: new THREE.Vector4() } };
+    this.u = { hiA: { value: new THREE.Vector4() }, hiB: { value: new THREE.Vector4() }, hiC: { value: new THREE.Vector4() } };
     const mat = new THREE.MeshStandardMaterial({ roughness: .7 }), L = meta.lines;
     const f = n => n.toFixed(4), eye = meta.points['eye.L'];
     mat.onBeforeCompile = s => {
       Object.assign(s.uniforms, this.u);
       s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
-attribute vec4 maskA, maskB; attribute float kind; varying vec4 vMA, vMB; varying float vKind; varying vec3 vRest;`)
-        .replace('#include <begin_vertex>', `#include <begin_vertex>\nvRest = position; vMA = maskA; vMB = maskB; vKind = kind;`);
+attribute vec4 maskA, maskB, maskC; attribute float kind; varying vec4 vMA, vMB, vMC; varying float vKind; varying vec3 vRest;`)
+        .replace('#include <begin_vertex>', `#include <begin_vertex>\nvRest = position; vMA = maskA; vMB = maskB; vMC = maskC; vKind = kind;`);
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 #define EYEX ${f(eye[0])}
 #define EYEY ${f(eye[1])}
 #define EYEZ ${f(eye[2])}
 #define LIPY ${f(eye[1] - .062)}
-uniform vec4 hiA, hiB; varying vec4 vMA, vMB; varying float vKind; varying vec3 vRest; float hiAmt; float rough;
+uniform vec4 hiA, hiB, hiC; varying vec4 vMA, vMB, vMC; varying float vKind; varying vec3 vRest; float hiAmt; float rough;
 float soft(float d){ float w = max(fwidth(d), 1e-5); return clamp(.5 - d / w, 0., 1.); }
 vec3 dress(){
   vec3 skin = vec3(.80,.52,.38), cloth = vec3(.075,.085,.115), band = vec3(.16,.18,.24), c = skin; rough = .58; hiAmt = 0.;
@@ -61,7 +62,7 @@ vec3 dress(){
     float brow = (1. - smoothstep(.0010, .0030, abs(arch))) * (1. - smoothstep(.017, .023, abs(b.x))) * step(EYEZ, z); c = mix(c, vec3(.12,.06,.04), brow * .85);
     c = mix(c, vec3(.62,.24,.22), .55 * (1. - smoothstep(.55, 1.05, length(vec2(x / .025, (y - LIPY) / .0095)))) * step(EYEZ + .01, z));
     rough = mix(rough, .82, max(legs, top));
-    hiAmt = max(dot(vMA, hiA), dot(vMB, hiB));
+    hiAmt = min(1., max(max(dot(vMA, hiA), dot(vMB, hiB)), dot(vMC, hiC)));
   } else if (vKind < 1.5) { c = skin; }
   else if (vKind < 2.5) { float s = soft(y - ${f(L.sole + .018)}); c = mix(vec3(.86,.87,.90), vec3(.95), s); c = mix(c, vec3(.10,.42,.98), soft(abs(y - ${f(L.sole + .02)}) - .0028)); rough = .55; }
   else if (vKind < 3.5) { c = vec3(.085,.045,.03); rough = .5; }
@@ -83,7 +84,7 @@ vec3 dress(){
     this.M = {}; this.rest();
   }
   light(names, amt) { // names: { glute: 1, ham: .4 }
-    const w = this.meta.masks.map(m => (names[m] || 0) * amt); this.u.hiA.value.fromArray(w); this.u.hiB.value.fromArray(w, 4);
+    const w = this.meta.masks.map(m => (names[m] || 0) * amt); this.u.hiA.value.fromArray(w); this.u.hiB.value.fromArray(w, 4); this.u.hiC.value.fromArray(w, 8);
   }
   put(bone, q, head) { this.M[bone] = { q, t: head.clone().sub(this.J[bone].clone().applyQuaternion(q)) } }
   at(bone, p) { const m = this.M[bone]; return (p.isVector3 ? p : this.J[p]).clone().applyQuaternion(m.q).add(m.t) }

@@ -12,5 +12,7 @@ for (const [id, m] of Object.entries(MOVES)) {
 DAYS.forEach((d, i) => { for (const k of ['title', 'short', 'text']) if (!cyr(L.DAYS_MN[i]?.[k] || '')) bad.push(`day ${i + 1}.${k}`) });
 for (const line of gym.match(/tags: \[.*/g)) for (const [, s] of line.matchAll(/\['([^']+)', (?:\(|j =>)/g)) if (!L.TAGS_MN[s]) bad.push(`label "${s}"`);
 const keys = [...html.matchAll(/data-t="([^"]+)"/g)].map(x => x[1]); for (const k of keys) if (!cyr(L.PAGE_MN[k] || '')) bad.push(`page ${k}`); for (const k of Object.keys(L.PAGE_MN)) if (!keys.includes(k)) bad.push(`unused page ${k}`);
+for (const [, s] of gym.matchAll(/hit: \{([^}]+)\}/g)) for (const [, k] of s.matchAll(/(\w+):/g)) for (const l of ['en', 'mn']) if (!L.UI[l].muscles[k]) bad.push(`muscle ${k} (${l})`);
+for (const id of DAYS.flatMap(d => d.moves)) if (!MOVES[id]) bad.push(`day uses unknown move ${id}`);
 const walk = (a, b, p) => { for (const k in a) if (!(k in b)) bad.push(`ui ${p}${k}`); else if (a[k] && typeof a[k] === 'object') walk(a[k], b[k], p + k + '.') }; walk(L.UI.en, L.UI.mn, '');
 console.log(bad.length ? 'Missing:\n' + bad.join('\n') : 'All text is translated.'); process.exit(bad.length ? 1 : 0);

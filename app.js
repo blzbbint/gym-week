@@ -32,7 +32,7 @@ const rep = (s, m) => {
   if ((s -= go) < hold) return [1, 1];
   return [1 - ease((s - hold) / back), 2];
 };
-const word = (w, m) => typeof w === 'number' ? ui().words[m.hold ? 'hold' : m.down ? 'down' : 'up'][w] : ui().words[w];
+const word = (w, m) => typeof w === 'number' ? ui().words[m.words || (m.hold ? 'hold' : m.down ? 'down' : 'up')][w] : ui().words[w];
 
 // ---- 3D players ----
 let stage = null, quality = Math.min(devicePixelRatio || 1, 2), slow = 0, last = 0;

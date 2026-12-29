@@ -1,4 +1,4 @@
-// The gym: machine parts, and the 16 movements. Units are metres. She faces +x, +z is her right side.
+// The gym: machine parts, and the 19 movements. Units are metres. She faces +x, +z is her right side.
 import * as THREE from 'three';
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z), R = Math.PI / 180;
 const mix = (a, b, t) => a + (b - a) * t, on = (deg, len) => [Math.cos(deg * R) * len, Math.sin(deg * R) * len];
@@ -54,6 +54,7 @@ class Kit { // builds machine parts into one group
 const both = f => [1, -1].forEach(f), side = { palm: [0, 0, -1], fingers: [1, 0, 0] };
 /* pose(t) -> athlete targets, t 0 = start, 1 = finish.  build(k) -> machine.  cam: az 0 = from her right, + = towards her front, - = towards her back.
    hit = muscles and how strongly they glow.  tags = labels pinned to a point. */
+const LP = { hip: [-.34, .37] }; // leg press seat
 export const GYM = {
   thrust: {
     hit: { glute: 1, ham: .35 }, cam: { az: 20, el: 6, d: 3.1, at: [-.14, .52, 0] },
@@ -208,6 +209,43 @@ export const GYM = {
     hit: { abs: 1 }, cam: { az: 10, el: 22, d: 2.95, at: [-.08, .34, 0] },
     pose: t => { const h = [mix(.02, -.02, t), mix(.12, .22, t)], a = on(mix(52, 108, t), .353), b = on(mix(-60, 14, t), .394); return { hip: h, a: 180, pel: mix(0, 34, t), hd: 178, legs: { ankle: [h[0] + a[0] + b[0], h[1] + a[1] + b[1], .09], pole: [-.35, 1, 0], toe: mix(0, 62, t) }, arms: { grip: [-.02, .035, .27], palm: [0, -1, 0], fingers: [1, 0, .1], elbow: [0, 0, 1], open: 1, clav: 0 } } },
     build: k => k.box([-.15, .012, 0], [1.75, .024, .66], MAT.mat, 0, .01), tags: [['Hips curl off the floor', (j) => V(j.hip.x + .06, j.hip.y - .08, .12), 66, 50], ['Hands press down', () => V(-.05, .05, .3), -50, 48]]
+  },
+  legpress: {
+    hit: { quad: 1, glute: .7 }, cam: { az: 22, el: 9, d: 3.7, at: [.02, .66, 0] },
+    pose: t => { const d = mix(.47, .715, t), c = Math.SQRT1_2; return { hip: LP.hip, a: 146, hd: 134, legs: { ankle: [LP.hip[0] + c * d - .05, LP.hip[1] + c * d + .05, .12], pole: [-1, 1, .12], toe: 135, out: .1 }, arms: { grip: [LP.hip[0] + .13, LP.hip[1] + .02, .315], palm: [0, -1, 0], fingers: [1, .15, 0], elbow: [-.5, -.2, 1] } } },
+    build: k => {
+      const c = Math.SQRT1_2, P = (u, n, z = 0) => [LP.hip[0] + c * u - c * n, LP.hip[1] + c * u + c * n, z]; // u = along the rails, n = across them
+      k.box([-.71, .49, 0], [.74, .1, .44], MAT.pad, -34); k.box([-.31, .215, 0], [.36, .1, .44], MAT.pad, 14); k.beam([-.62, .04, 0], [-.62, .36, 0], .08, .1); k.beam([-.98, .04, 0], [-.93, .55, 0], .08, .08); k.beam([-1.05, .04, 0], [1.0, .04, 0], .08, .1); k.beam([-.95, .04, -.36], [-.95, .04, .36]); k.beam([.95, .04, -.42], [.95, .04, .42]);
+      both(s => { k.beam(P(.16, -.3, s * .3), P(1.5, -.3, s * .3), .06, .06); k.beam([.95, .04, s * .3], P(1.36, -.3, s * .3), .07, .06); k.beam(P(.16, -.3, s * .3), [-.2, .04, s * .3], .06, .06); k.beam([-.31, .16, 0], [-.31, .16, s * .3], .05, .05); k.tube([-.31, .16, s * .3], [-.27, .36, s * .315], .014, MAT.dark); k.tube([-.32, .36, s * .315], [-.12, .4, s * .315], .018, MAT.touch) });
+      k.beam(P(1.5, -.3, -.32), P(1.5, -.3, .32), .06, .06);
+      const at = (o, u, n, z, rz) => k.move(o, (q, t) => { const p = P(mix(.47, .715, t) + u, n, z); q.position.set(...p); if (rz !== undefined) q.rotation.z = rz * R });
+      at(k.box([0, 0, 0], [.04, .56, .56], MAT.touch, 0, .016), .125, .05, 0, 45); at(k.box([0, 0, 0], [.34, .06, .5], MAT.frame, 0, .012), .3, -.24, 0, 45);
+      both(s => { at(k.box([0, 0, 0], [.05, .5, .05], MAT.frame, 0, .012), .17, .0, s * .2, 45); at(k.roller([0, 0, 0], .06, .035, MAT.dark), .2, -.255, s * .3); at(k.roller([0, 0, 0], .06, .035, MAT.dark), .42, -.255, s * .3); at(k.roller([0, 0, 0], .34, .022, MAT.chrome), .47, -.12, s * .38); at(k.plate([0, 0, 0], .2), .47, -.12, s * .42); k.link(.02, MAT.frame, t => [V(...P(mix(.47, .715, t) + .3, -.22, s * .22)), V(...P(mix(.47, .715, t) + .47, -.12, s * .26))]) })
+    },
+    tags: [['Foot plate', (j, t) => V(LP.hip[0] + Math.SQRT1_2 * (mix(.47, .715, t) + .12) - .2, LP.hip[1] + Math.SQRT1_2 * (mix(.47, .715, t) + .12) + .2, .2), -58, -34], ['Safety handles', () => V(-.14, .4, .32), 26, 84]]
+  },
+  chest: {
+    hit: { chest: 1, delt: .55, tricep: .45 }, cam: { az: 46, el: 9, d: 3.75, at: [-.1, .76, 0] },
+    pose: t => ({ hip: [-.12, .57], a: 96, hd: 92, legs: { ankle: [.3, .1, .18], pole: [1, 1, .1], toe: 0, out: .2 }, arms: { grip: [mix(.06, .3, t), mix(.95, .97, t), mix(.31, .25, t)], palm: [.85, -.55, 0], fingers: [.55, .85, mix(-.05, -.12, t)], elbow: [-.5, mix(-.55, -.4, t), 1], clav: mix(-.08, .08, t) } }),
+    build: k => {
+      k.box([-.08, .44, 0], [.42, .09, .42]); k.box([-.31, .92, 0], [.09, .78, .36], MAT.touch, 6); k.beam([-.1, .04, 0], [-.1, .4, 0], .1, .1); k.beam([-.5, .04, 0], [.5, .04, 0], .08, .1); k.beam([.48, .04, -.34], [.48, .04, .34]); k.beam([-.46, .04, -.36], [-.46, .04, .36]); k.beam([-.44, .04, 0], [-.44, 1.3, 0], .09, .09); k.beam([-.44, .9, 0], [-.34, .9, 0], .06, .06); k.beam([-.02, .24, -.42], [-.02, .24, .42], .07, .07);
+      both(s => {
+        const h = t => V(mix(.06, .3, t), mix(.95, .97, t), s * mix(.31, .25, t)), el = t => h(t).setZ(s * .43), low = V(-.02, .24, s * .43);
+        k.link(.024, MAT.frame, t => [low, el(t)]); k.link(.018, MAT.touch, t => [h(t).add(V(0, 0, -s * .07)), el(t)]); k.pulley([-.02, .24, s * .45], .06)
+      });
+      k.stack(-.95, 0, t => t * .24, 1.78)
+    },
+    tags: [['Handles', (j, t) => V(mix(.06, .3, t), .98, mix(.4, .35, t)), 30, 62], ['Back pad', () => V(-.32, 1.22, .15), -58, -34]]
+  },
+  pallof: {
+    hit: { oblique: 1, abs: .7 }, cam: { az: 42, el: 9, d: 4.8, at: [.08, .94, -.46] },
+    pose: t => ({ hip: [0, .81], a: 88, hd: 90, legs: { ankle: [-.01, .1, .18], pole: [1, 0, .15], toe: 0, out: .2 }, arms: { grip: [mix(.2, .47, t), mix(1.09, 1.12, t), .026], ...side, elbow: [mix(-.4, -.1, t), -1, mix(.7, .35, t)], clav: mix(.08, .16, t) } }),
+    build: k => {
+      const z = -1.3; k.stack(0, 0, t => t * .16 + .1, 2.05); k.tower.position.set(.12, 0, z - .1); k.tower.rotation.y = Math.PI / 2; k.tower.userData.at = V(.12, 0, z);
+      k.beam([.12, .04, z + .06], [.12, 2.05, z + .06], .06, .06); k.box([.12, 1.12, z + .1], [.12, .16, .1], MAT.dark, 0, .02); const p = k.add(new THREE.CylinderGeometry(.05, .05, .03, 32), MAT.dark, [.12, 1.12, z + .19]); p.rotation.z = Math.PI / 2;
+      const h = t => V(mix(.2, .47, t), mix(1.09, 1.12, t), 0); k.link(.017, MAT.touch, t => [h(t).add(V(0, -.075)), h(t).add(V(0, .075))]); both(s => k.link(.007, MAT.chrome, t => [h(t).add(V(0, s * .07)), h(t).add(V(-.02, 0, -.17))])); k.link(.006, MAT.cable, t => [h(t).add(V(-.02, 0, -.17)), V(.12, 1.12, z + .22)])
+    },
+    tags: [['Handle', (j, t) => V(mix(.2, .47, t), mix(1.16, 1.19, t), 0), 44, -50], ['Hips face forward', j => V(j.hip.x + .1, j.hip.y + .02, .06), 78, 46]]
   },
 };
 

@@ -18,7 +18,7 @@ Then open http://localhost:8000. It needs a local server, because browsers block
 |---|---|
 | `plan.js` | Days, exercises, sets, reps and text. Edit this to change the plan. |
 | `lang.js` | Mongolian text and all button text. Edit this to fix a translation. |
-| `gym.js` | The 16 movements (pose at each moment), the machines, camera angles and labels. |
+| `gym.js` | The 19 movements (pose at each moment), the machines, camera angles and labels. |
 | `athlete.js` | Loads the body, colours clothing and muscles, and solves poses from hand and foot targets. |
 | `stage.js` | Lighting and rendering. One WebGL renderer serves every card. |
 | `app.js` | Page, players, ticked sets and weight log. |
@@ -47,7 +47,7 @@ python3 tools/build_body.py makehuman/makehuman/data assets
 
 ## Credits
 
-- Exercises: [glutes and hamstrings](https://www.youtube.com/shorts/i58lU4-nntk) (Calisthenics For Beginners), [hip thrust machine](https://www.youtube.com/shorts/e7_zkMK53AU) (Sarahndorough), [back workout](https://www.youtube.com/watch?v=jmAKeW0Wssc) (MDJ FITNESS). The core exercises, weekly order, hip thrust sets and lighter first two weeks were added.
+- Exercises: [glutes and hamstrings](https://www.youtube.com/shorts/i58lU4-nntk) (Calisthenics For Beginners), [hip thrust machine](https://www.youtube.com/shorts/e7_zkMK53AU) (Sarahndorough), [back workout](https://www.youtube.com/watch?v=jmAKeW0Wssc) (MDJ FITNESS). The leg press, chest press, core exercises, weekly order, hip thrust sets and lighter first two weeks were added.
 - Body: [MakeHuman](https://github.com/makehumancommunity/makehuman) assets, CC0.
 - 3D library: [three.js](https://threejs.org) r180, MIT. See `vendor/three-LICENSE.txt`.
 
