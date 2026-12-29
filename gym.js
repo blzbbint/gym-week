@@ -211,6 +211,4 @@ export const GYM = {
   },
 };
 
-export const MUSCLES = { glute: 'Glutes', gmed: 'Side glutes', ham: 'Hamstrings', adductor: 'Inner thighs', lat: 'Lats', midback: 'Middle back', abs: 'Abs', oblique: 'Side waist' };
-
 export function buildMachine(id) { const k = new Kit(); GYM[id].build(k); return { group: k.group, tower: k.tower, update: (t, j) => k.live.forEach(f => f(t, j)) } }

@@ -30,7 +30,7 @@ export async function createStage(base) {
     c.fillStyle = dark ? '#f5f5f7' : '#1d1d1f'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, x, y + .5 * k);
   };
 
-  // o: { az, el, zoom, labels, dark }
+  // o: { az, el, zoom, labels, tag, dark }
   function draw(canvas, id, t, o = {}) {
     const g = GYM[id], w = canvas.width, h = canvas.height; if (!w || !h) return;
     if (shown !== id) { if (shown) machines[shown].group.visible = false; if (!machines[id]) { machines[id] = buildMachine(id); scene.add(machines[id].group) } machines[id].group.visible = true; shown = id }
@@ -43,7 +43,7 @@ export async function createStage(base) {
     if (W < w || H < h) { W = Math.max(W, w); H = Math.max(H, h); renderer.setSize(W, H, false) }
     renderer.setViewport(0, 0, w, h); renderer.setScissor(0, 0, w, h); renderer.setScissorTest(true); renderer.render(scene, cam);
     const c = canvas.getContext('2d'); c.clearRect(0, 0, w, h); c.drawImage(renderer.domElement, 0, H - h, w, h, 0, 0, w, h);
-    if (o.labels !== false) { const k = o.k || 1; for (const [text, f, ox, dy] of g.tags) { const dx = typeof ox === "function" ? ox(t) : ox, p = f(j, t).project(cam), x = (p.x + 1) / 2 * w, y = (1 - p.y) / 2 * h; label(c, text, [x, y], [x + dx * k, y + dy * k], o.dark, k) } }
+    if (o.labels !== false) { const k = o.k || 1; for (const [text, f, ox, dy] of g.tags) { const dx = typeof ox === "function" ? ox(t) : ox, p = f(j, t).project(cam), x = (p.x + 1) / 2 * w, y = (1 - p.y) / 2 * h; label(c, o.tag ? o.tag(text) : text, [x, y], [x + dx * k, y + dy * k], o.dark, k) } }
   }
   return { draw, renderer };
 }

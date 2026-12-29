@@ -4,34 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Back, glutes and waist week</title>
-<meta name="claude:search" content="A 7-day beginner gym plan for back, glutes and waist with an interactive 3D athlete. Each exercise plays on a realistic machine that turns when dragged, with working muscles in red, contact pads in blue, setup steps, sets and reps, tap-to-tick sets and a weight log. Also a 3D exercise library, gym split or workout tracker.">
+<meta name="claude:search" content="A 7-day beginner gym plan for back, glutes and waist with an interactive 3D athlete. Each exercise plays on a realistic machine that turns when dragged, with working muscles in red, contact pads in blue, setup steps, sets and reps, tap-to-tick sets and a weight log. Switches between English and Mongolian. Also a 3D exercise library, gym split or workout tracker.">
 <meta name="description" content="A 7-day beginner gym plan for back, glutes and waist. Every machine shown in interactive 3D.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
-<nav class="bar" aria-label="Days"><div class="wrap"><b>Gym week</b><div class="days" id="days"></div></div></nav>
+<nav class="bar" id="bar" aria-label="Days"><div class="wrap"><b data-t="brand">Gym week</b><div class="lang" id="lang" role="group" aria-label="Language / Хэл"><button data-lang="en" lang="en" aria-label="English">EN</button><button data-lang="mn" lang="mn" aria-label="Монгол">МН</button></div><div class="days" id="days"></div></div></nav>
 <main>
 <section class="hero"><div class="wrap">
-<h1>Your first gym week.</h1>
-<p class="lead">Back, glutes and waist. Four lifting days, two easy days and one rest day, with every exercise in 3D.</p>
-<div class="cta"><a class="pill" href="#day-1">Start day 1</a><a href="#basics">How to pick a weight</a></div>
+<h1 data-t="h1">Your first gym week.</h1>
+<p class="lead" data-t="lead">Back, glutes and waist. Four lifting days, two easy days and one rest day, with every exercise in 3D.</p>
+<div class="cta"><a class="pill" href="#day-1" data-t="start">Start day 1</a><a href="#basics" data-t="how">How to pick a weight</a></div>
 <div class="stage" id="hero"><img src="assets/stills/lat.webp" alt="Woman using a lat pulldown machine, with the working back muscles in red"><canvas aria-hidden="true"></canvas></div>
-<ul class="key"><li><i class="red"></i>Red is the muscle doing the work</li><li><i class="blue"></i>Blue is what you touch or adjust</li><li>Drag any exercise to turn it</li></ul>
+<ul class="key"><li><i class="red"></i><span data-t="red">Red is the muscle doing the work</span></li><li><i class="blue"></i><span data-t="blue">Blue is what you touch or adjust</span></li><li data-t="drag">Drag any exercise to turn it</li></ul>
 </div></section>
-<section><div class="wrap"><h2>The week.</h2><p class="lead">Glutes and back each come up twice, with a gap to recover.</p><div class="week" id="week"></div></div></section>
+<section><div class="wrap"><h2 data-t="week">The week.</h2><p class="lead" data-t="weekLead">Glutes and back each come up twice, with a gap to recover.</p><div class="week" id="week"></div></div></section>
 <section id="day-1" class="day" style="padding-top:0"><div class="wrap" id="day"></div></section>
-<section id="basics" style="padding-top:0"><div class="wrap"><h2>Before you touch a machine.</h2><div class="bento">
-<article class="w"><h3>Pick the weight</h3><p>Weight stack: push the pin fully into a hole. Start near the top, which is light. Plates: start with none. The last 2–3 reps should feel hard with your form unchanged. If you hit the top rep number easily in every set, go up one step next time. If you swing or arch, go down.</p></article>
-<article><h3>Warm up</h3><p>Walk for 5 minutes. Then do one very light set of 15 on the first machine.</p></article>
-<article><h3>Reps and sets</h3><p>One full movement is a rep. Three sets of 10 means 10 reps, rest, three times. Lift for about 1 second and lower for 2.</p></article>
-<article class="w"><h3>About the waist</h3><p>Core work strengthens your middle, but don’t count on it to burn waist fat. <a href="https://doi.org/10.5114/HM.2022.110373">A 2022 review of 13 studies</a> found no fat loss specific to the trained area. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10680576/">One small 2023 trial in men</a> disagrees. A fuller back and glutes also make the waist look smaller by comparison.</p></article>
-<article><h3>Only 3 days?</h3><p>Do days 1, 2 and 4, with a day off between them when you can.</p></article>
-<article class="w"><h3>When to stop</h3><p>Stop if you feel sharp or joint pain, numbness or dizziness. Muscle burn, and soreness for 1–3 days, are normal. If soreness changes your form, take the next lifting day off. If you are pregnant, injured or have a health condition, check with a doctor first.</p></article>
+<section id="basics" style="padding-top:0"><div class="wrap"><h2 data-t="basics">Before you touch a machine.</h2><div class="bento">
+<article class="w"><h3 data-t="pickH">Pick the weight</h3><p data-t="pickP">Weight stack: push the pin fully into a hole. Start near the top, which is light. Plates: start with none. The last 2–3 reps should feel hard with your form unchanged. If you hit the top rep number easily in every set, go up one step next time. If you swing or arch, go down.</p></article>
+<article><h3 data-t="warmH">Warm up</h3><p data-t="warmP">Walk for 5 minutes. Then do one very light set of 15 on the first machine.</p></article>
+<article><h3 data-t="repsH">Reps and sets</h3><p data-t="repsP">One full movement is a rep. Three sets of 10 means 10 reps, rest, three times. Lift for about 1 second and lower for 2.</p></article>
+<article class="w"><h3 data-t="waistH">About the waist</h3><p data-t="waistP">Core work strengthens your middle, but don’t count on it to burn waist fat. <a href="https://doi.org/10.5114/HM.2022.110373">A 2022 review of 13 studies</a> found no fat loss specific to the trained area. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10680576/">One small 2023 trial in men</a> disagrees. A fuller back and glutes also make the waist look smaller by comparison.</p></article>
+<article><h3 data-t="threeH">Only 3 days?</h3><p data-t="threeP">Do days 1, 2 and 4, with a day off between them when you can.</p></article>
+<article class="w"><h3 data-t="stopH">When to stop</h3><p data-t="stopP">Stop if you feel sharp or joint pain, numbness or dizziness. Muscle burn, and soreness for 1–3 days, are normal. If soreness changes your form, take the next lifting day off. If you are pregnant, injured or have a health condition, check with a doctor first.</p></article>
 </div></div></section>
 </main>
-<footer><div class="wrap"><p>Exercises come from three videos: <a href="https://www.youtube.com/shorts/i58lU4-nntk">glutes and hamstrings</a> by Calisthenics For Beginners, <a href="https://www.youtube.com/shorts/e7_zkMK53AU">hip thrust machine</a> by Sarahndorough and <a href="https://www.youtube.com/watch?v=jmAKeW0Wssc">back workout</a> by MDJ FITNESS. The core exercises, weekly order, hip thrust sets and lighter first two weeks were added here.</p><p>3D body from <a href="https://github.com/makehumancommunity/makehuman">MakeHuman</a> (CC0), drawn with <a href="https://threejs.org">three.js</a>. Machines are generic, so yours may look a little different. Weights and ticked sets are saved only in this browser.</p></div></footer>
+<footer><div class="wrap"><p data-t="foot1">Exercises come from three videos: <a href="https://www.youtube.com/shorts/i58lU4-nntk">glutes and hamstrings</a> by Calisthenics For Beginners, <a href="https://www.youtube.com/shorts/e7_zkMK53AU">hip thrust machine</a> by Sarahndorough and <a href="https://www.youtube.com/watch?v=jmAKeW0Wssc">back workout</a> by MDJ FITNESS. The core exercises, weekly order, hip thrust sets and lighter first two weeks were added here.</p><p data-t="foot2">3D body from <a href="https://github.com/makehumancommunity/makehuman">MakeHuman</a> (CC0), drawn with <a href="https://threejs.org">three.js</a>. Machines are generic, so yours may look a little different. Weights and ticked sets are saved only in this browser.</p></div></footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>
