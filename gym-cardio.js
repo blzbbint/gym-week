@@ -21,7 +21,7 @@ const stair = t => { const a = climb(t), b = climb(t + .5); return { hip: [-.02,
 // rowing machine: legs, then body, then arms
 const erg = t => { const l = sm(t / .62), b = sm((t - .3) / .5), r = sm((t - .5) / .5), hip = [mix(.02, -.335, l), .46], a = mix(66, 106, b), s = pt(hip, a, .421, 0), y = mix(s[1] - .06, .74, r), x = mix(s[0] + .465, s[0] + .135, r); return { hip, a, hd: mix(82, 96, b), legs: { ankle: [.4, .33, .1], pole: [.2, 1, .1], toe: 42 }, arms: { grip: [x, y, .2], palm: [0, -1, 0], fingers: [1, -.05, 0], elbow: [-1, mix(-1, -.45, r), .5], clav: mix(.28, -.04, r) } } };
 
-const consoleAt = (k, x, y, rz = 24) => { k.box([x, y, 0], [.06, .26, .4], MAT.dark, rz, .02); const s = k.box([x - .035, y + .012, 0], [.012, .17, .3], MAT.touch, rz, .005); return s };
+const consoleAt = (k, x, y, rz = 24) => { k.box([x, y, 0], [.06, .26, .4], MAT.dark, rz, .02); const s = k.add(new THREE.PlaneGeometry(.33, .187).rotateY(-Math.PI / 2), MAT.screen, [x - .0315 * Math.cos(rz * R), y - .0315 * Math.sin(rz * R), 0]); s.rotation.z = rz * R; return s };
 const axle = (k, p, r, w, m) => { const o = k.add(new THREE.CylinderGeometry(r, r, w, 48), m, p); o.rotation.x = Math.PI / 2; return o };
 
 export const CARDIO = {
