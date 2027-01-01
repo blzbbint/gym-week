@@ -1,11 +1,11 @@
-"""Builds assets/body.json from MakeHuman's CC0 base mesh.
-Usage: python3 build_body.py <path to makehuman/data> <output folder>"""
+"""Builds assets/female.json or assets/male.json from MakeHuman's CC0 base mesh.
+Usage: python3 build_body.py <path to makehuman/data> <output folder> <female|male>"""
 import base64, json, sys, numpy as np
 from scipy.ndimage import gaussian_filter
 from scipy.spatial import cKDTree, ConvexHull, Delaunay
 from skimage.measure import marching_cubes
 import fast_simplification
-D, OUT = sys.argv[1], sys.argv[2]
+D, OUT, SEX = sys.argv[1], sys.argv[2], sys.argv[3]; MALE = SEX == 'male'
 
 # ---- mesh ----
 V, faces, grp = [], {}, None
@@ -18,12 +18,12 @@ def target(path, w):
     for l in open(T + path + '.target'):
         if l[0] == '#' or not l.strip(): continue
         a = l.split(); V[int(a[0])] += w * np.array(list(map(float, a[1:4])))
-for race, w in (('caucasian', .5), ('asian', .5)): target(f'macrodetails/{race}-female-young', w)
-MU = .45
+for race, w in (('caucasian', .5), ('asian', .5)): target(f'macrodetails/{race}-{SEX}-young', w)
+MU = .6 if MALE else .45
 for m, w in (('averagemuscle', 1 - MU), ('maxmuscle', MU)):
-    target(f'macrodetails/universal-female-young-{m}-averageweight', w)
-    target(f'macrodetails/proportions/female-young-{m}-averageweight-idealproportions', .7 * w)
-target('breast/female-young-averagemuscle-averageweight-mincup-maxfirmness', .55)
+    target(f'macrodetails/universal-{SEX}-young-{m}-averageweight', w)
+    target(f'macrodetails/proportions/{SEX}-young-{m}-averageweight-idealproportions', .7 * w)
+if not MALE: target('breast/female-young-averagemuscle-averageweight-mincup-maxfirmness', .55)
 
 # ---- skeleton, reduced to the bones we animate ----
 rig = json.load(open(f'{D}/rigs/default.mhskel')); wts = json.load(open(f'{D}/rigs/default_weights.mhw'))['weights']
@@ -53,6 +53,7 @@ W = np.zeros((len(V), len(bones)))
 for b, lst in wts.items():
     for i, w in lst: W[i, BI[reduce(b)]] += w
 S = .1  # decimetres to metres
+if MALE: S *= 7.44 / (J('upperleg01.L')[1] - J('foot.L')[1])  # same leg length as the woman, so both fit the same machines
 joints = {}
 for b in bones:
     s = b[-2:] if b[-2:] in ('.L', '.R') else ''; n = b[:-2] if s else b
@@ -81,7 +82,8 @@ ss = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 
 hipY, neckY, shY, shX = joints['upperleg.L'][1], joints['neck01'][1], joints['upperarm.L'][1], joints['upperarm.L'][0]
 ankY = joints['foot.L'][1]
 armW = W[:, [BI[b] for b in bones if b.split('.')[0] in ('upperarm', 'lowerarm01', 'lowerarm02', 'wrist') or b.startswith('finger')]].sum(1)
-cloth = ss(ankY + .1, ankY + .5, V[:, 1]) * (1 - ss(shY - .5, shY + .1, V[:, 1])) * (1 - ss(.15, .5, armW))
+kneeY = joints['lowerleg.L'][1]
+cloth = (ss(kneeY + .1, kneeY + .8, V[:, 1]) if MALE else ss(ankY + .1, ankY + .5, V[:, 1])) * (1 - ss(shY - .5, shY + .1, V[:, 1])) * (1 - ss(.15, .5, armW))
 A = {i: list(nb[i]) for i in used}
 for it in range(14):
     P = V.copy()
@@ -94,9 +96,9 @@ def flatten(sg):  # a sports top is one smooth curve: fit it to the surrounding 
     B = lambda q: np.stack([(q[:, 0] - ap[0])**i * (q[:, 1] - ap[1])**k for i in range(4) for k in range(4 - i)], 1)
     k = np.linalg.lstsq(B(P[ring]), P[ring][:, 2], rcond=None)[0]; w = 1 - ss(.42, .78, r); fit = np.minimum(B(P) @ k, ap[2] - .02)
     V[c, 2] = P[:, 2] * (1 - w) + fit * w
-flatten(1); flatten(-1)
+if not MALE: flatten(1); flatten(-1)
 N = normals(V, tri)
-V[used] += N[used] * (cloth[used, None] * .07)
+V[used] += N[used] * (cloth[used, None] * (.09 + (.16 * ss(kneeY + 1.6, kneeY + .4, V[used][:, 1])[:, None] if MALE else 0)))
 
 # ---- muscle regions, in rest pose (x = side, y = up, z = front) ----
 N = normals(V, tri)
@@ -117,8 +119,12 @@ M = {
  'oblique': ss(hip[1] + .7, hip[1] + 1.15, Y) * (1 - ss(sp3 + .5, sp3 + 1.1, Y)) * ss(.35, .75, np.abs(N[:, 0])) * ss(.6, .8, X) * torso,
  'quad': ss(hip[1] - .7, hip[1] - 1.3, Y) * ss(knee[1] + .05, knee[1] + .75, Y) * ss(.0, .5, N[:, 2]) * torso,
  'chest': ell((.68, shY - .62, .9), (.86, .8, 1.5)) * ss(-.05, .35, N[:, 2]) * ss(.03, .14, X) * torso,
- 'delt': ell((shX + .12, shY - .12, .35), (.62, .72, .62)) * ss(-.1, .4, N[:, 2] + .35 * np.abs(N[:, 0])),
+ 'delt': ell((shX + .16, shY - .12, .25), (.66, .78, .78)) * ss(-.25, .3, N[:, 2] + .55 * np.abs(N[:, 0])),
  'tricep': W[:, [BI['upperarm.L'], BI['upperarm.R']]].sum(1) * ss(0, .5, -N[:, 2]) * ss(.25, .6, X - shX) * (1 - ss(1.05, 1.4, X - shX)),
+ 'bicep': W[:, [BI['upperarm.L'], BI['upperarm.R']]].sum(1) * ss(.05, .55, N[:, 2]) * ss(.25, .55, X - shX) * (1 - ss(1.05, 1.4, X - shX)),
+ 'calf': ss(ankY + 1.5, ankY + 2.1, Y) * (1 - ss(knee[1] - .55, knee[1] - .1, Y)) * ss(-.15, .4, -N[:, 2]),
+ 'reardelt': ell((shX + .1, shY - .12, -.3), (.62, .7, .62)) * ss(-.05, .45, -N[:, 2]),
+ 'lowback': ss(hip[1] + .75, hip[1] + 1.25, Y) * (1 - ss(sp3 + .1, sp3 + .8, Y)) * back * ss(.05, .16, X) * (1 - ss(.5, .75, X)) * torso,
 }
 def smooth_mask(m, k=4):
     for _ in range(k):
@@ -153,7 +159,8 @@ fp = V[used][(footW[used] > .35) & (V[used][:, 1] < ankY + .25)]
 ground = V[used][:, 1].min()
 def hull_in(P, grow):
     c = P.mean(0); H = ConvexHull(P); eq = H.equations
-    return lambda q: np.concatenate([(c @ eq[:, :3].T + eq[:, 3]).max(1) < grow for c in np.array_split(q, len(q) // 20000 + 1)])
+    dist = lambda q: np.concatenate([(c @ eq[:, :3].T + eq[:, 3]).max(1) for c in np.array_split(q, len(q) // 20000 + 1)])
+    return dist if grow is None else lambda q: dist(q) < grow
 toe, heel = fp[fp[:, 2] > np.percentile(fp[:, 2], 45)], fp[fp[:, 2] < np.percentile(fp[:, 2], 62)]
 up1, up2 = hull_in(toe, .07), hull_in(heel, .08)
 sole = fp.copy(); sole[:, 1] = np.where(np.arange(len(sole)) % 2, ground - .22, ground + .16); so = hull_in(sole, .1)
@@ -164,9 +171,14 @@ for s, sg in (('.L', 1), ('.R', -1)):
     add(sv * [sg, 1, 1], sf if sg > 0 else sf[:, ::-1], w, 2)
 hd = V[used][W[used][:, BI['head']] > .5]; top = hd[:, 1].max(); hc = np.array([0, top - 1.05, hd[:, 2].mean()]); zf = hd[:, 2].max(); zb = hd[:, 2].min()
 skull = hull_in(hd[(hd[:, 1] > top - 1.9) & (np.abs(hd[:, 0]) < .72)], .035); mid = (zf + zb) / 2
+skullD = hull_in(hd[(hd[:, 1] > top - 1.9) & (np.abs(hd[:, 0]) < .72)], None)
 bun = np.array([0, top - .42, zb - .2])
 def hair(q):
     x, yy, z = np.abs(q[:, 0]), q[:, 1], q[:, 2]
+    if MALE:  # short hair: shorter at the sides, no knot
+        line = top - .36 - .14 * (x / .7)**2 - .62 * ss(mid + .60, mid + .22, z) - .62 * ss(mid - .10, mid - .50, z)
+        thick = .02 + .13 * ss(top - .95, top - .15, yy) + .05 * ss(mid, zf, z) * ss(top - .7, top - .3, yy)
+        return (skullD(q) < thick) & (yy > line)
     line = top - .40 - .10 * (x / .7)**2 - .62 * ss(mid + .62, mid + .12, z) - .85 * ss(mid - .02, mid - .34, z)  # forehead, over the ear, nape
     knot = (((q - bun) / np.array([.33, .33, .27]))**2).sum(1) < 1
     neck = (np.hypot(x, yy - bun[1]) < .17) & (z < zb + .25) & (z > bun[2])
@@ -185,12 +197,12 @@ lo, hi = pos.min(0), pos.max(0)
 Q = np.round((pos - lo) / (hi - lo) * 65535).astype(np.uint16)
 wq = np.round(np.concatenate(ww) * 255).astype(int); wq[:, 0] += 255 - wq.sum(1)
 bufs = {'position': Q, 'normal': np.round(np.concatenate(nr) * 127).astype(np.int8), 'skinIndex': np.concatenate(wi).astype(np.uint8), 'skinWeight': wq.astype(np.uint8),
-        'maskA': np.round(np.concatenate(mk)[:, :4] * 255).astype(np.uint8), 'maskB': np.round(np.concatenate(mk)[:, 4:8] * 255).astype(np.uint8), 'maskC': np.round(np.concatenate(mk)[:, 8:] * 255).astype(np.uint8), 'kind': np.concatenate(kind).astype(np.uint8)[:, None], 'index': idxs.reshape(-1, 1)}
+        'maskA': np.round(np.concatenate(mk)[:, :4] * 255).astype(np.uint8), 'maskB': np.round(np.concatenate(mk)[:, 4:8] * 255).astype(np.uint8), 'maskC': np.round(np.concatenate(mk)[:, 8:12] * 255).astype(np.uint8), 'maskD': np.round(np.concatenate(mk)[:, 12:] * 255).astype(np.uint8), 'kind': np.concatenate(kind).astype(np.uint8)[:, None], 'index': idxs.reshape(-1, 1)}
 blob, meta = b'', {}
 for k, a in bufs.items():
     blob += b'\0' * (-len(blob) % 4); meta[k] = dict(offset=len(blob), count=len(a), size=a.shape[1], type=a.dtype.name); blob += a.astype(a.dtype.newbyteorder('<')).tobytes()
 g = lambda p: [round(float(x), 5) for x in p * S - np.array([0, floor, 0])]
 y = lambda v_: round(float(v_ * S - floor), 4)
-json.dump(dict(data=base64.b64encode(blob).decode(), buffers=meta, min=lo.tolist(), max=hi.tolist(), bones=bones, joints={b: g(joints[b]) for b in bones}, points={k: g(p) for k, p in extra.items()}, masks=list(M),
-    lines=dict(hip=y(hipY), shoulder=y(shY), neck=y(neckY), ankle=y(ankY), sole=y(ground + .02), shoulderX=round(shX * S, 4))), open(f'{OUT}/body.json', 'w'))
+json.dump(dict(sex=SEX, data=base64.b64encode(blob).decode(), buffers=meta, min=lo.tolist(), max=hi.tolist(), bones=bones, joints={b: g(joints[b]) for b in bones}, points={k: g(p) for k, p in extra.items()}, masks=list(M),
+    lines=dict(hip=y(hipY), shoulder=y(shY), neck=y(neckY), ankle=y(ankY), knee=y(knee[1]), sole=y(ground + .02), shoulderX=round(shX * S, 4))), open(f'{OUT}/{SEX}.json', 'w'))
 print('verts', off, 'tris', len(idxs), 'bytes', len(blob), 'height', hi[1] - lo[1]); print({b: g(joints[b]) for b in ('upperleg.L', 'lowerleg.L', 'foot.L', 'upperarm.L', 'lowerarm01.L', 'wrist.L', 'head')})
